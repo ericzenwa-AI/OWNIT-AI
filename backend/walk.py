@@ -612,8 +612,12 @@ def step(
             break
 
         # As deep as we go. Whatever just failed is the answer we hand back,
-        # and the report has to say we did not look beneath it.
-        if depth >= max_depth:
+        # and the report has to say we did not look beneath it. Only when
+        # there is something beneath it to miss: a skill with nothing under it
+        # is the bottom anyway, and stopping there cost it the second question
+        # every other gap gets before it is named.
+        if depth >= max_depth and any(
+                need not in results for need in SKILLS[broke_into].needs):
             diagnosis.stopped_early = (
                 f"we look at most {max_depth} levels below the question"
             )

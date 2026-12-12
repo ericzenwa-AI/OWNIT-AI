@@ -894,6 +894,12 @@ def _report(diagnosis, question: str | None = None) -> dict:
             # it is holding up, and that is worth knowing before deciding
             # whether to go and check.
             "rests_on_it": reach(deepest),
+            # What sits directly under it that the walk never got to. The gap
+            # may be down there, so a tutor is told to check these too.
+            "check_below": [
+                SKILLS[need].name for need in SKILLS[deepest].needs
+                if diagnosis.result_for(need) is None
+            ],
         }
 
 

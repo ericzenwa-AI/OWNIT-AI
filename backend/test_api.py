@@ -1942,3 +1942,47 @@ def test_the_walk_never_asks_about_the_skill_they_came_in_stuck_on(client):
 
     asked = {result.skill_id for result in diagnosis.results if result.asked}
     assert "solve_index_equation" not in asked
+
+
+def test_stopping_at_the_depth_limit_says_start_here_and_what_to_check():
+    """Out of levels with something still underneath: the most basic thing that
+    gave way is offered, along with what sits under it that was never checked,
+    so a tutor knows where the walk left off."""
+    from walk import SkillResult, diagnose
+
+    report = api._report(diagnose(
+        "midpoint", check=lambda skill: SkillResult(skill.id, held=False, mistake="x"),
+        max_depth=1))
+
+    assert report["gaps"] == []
+    assert report["unconfirmed"]["skill"] == "Halving a number, odd or negative"
+    from graph import SKILLS
+    assert set(report["unconfirmed"]["check_below"]) == {
+        SKILLS["place_value"].name, SKILLS["negatives"].name}
+
+
+def test_a_bottom_skill_at_the_depth_limit_still_gets_its_second_question():
+    """Nothing underneath it to miss, so the limit is no reason to name it on
+    one wrong answer - it is checked again like any other gap."""
+    from walk import SkillResult, diagnose
+
+    asked = []
+
+    def check(skill):
+        asked.append(skill.id)
+        return SkillResult(skill.id, held=False, mistake="x")
+
+    diagnosis = diagnose("pythagoras", check=check, max_depth=1)
+
+    assert asked == ["squares_and_roots", "squares_and_roots"]
+    assert diagnosis.stopped_early is None
+    assert diagnosis.root_gaps == ["squares_and_roots"]
+
+
+def test_the_page_says_the_gap_may_go_deeper():
+    import pathlib
+    page = (pathlib.Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(
+        encoding="utf-8")
+    assert "The gap may go deeper than OwnIt checked" in page
+    assert "guess.check_below" in page
+    assert "'Start here'" in page

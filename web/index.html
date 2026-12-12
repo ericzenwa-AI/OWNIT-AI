@@ -1693,7 +1693,7 @@ function report() {
         `<p class="note">You came in stuck on ${escape(r.stuck_on)}</p>`}
       <p class="label">${onlySlips ? 'No clear gap found below this question'
         : nothingBelow ? 'Nothing underneath was missing'
-        : gap ? 'We found something' : 'Where to start'}</p>
+        : gap ? 'We found something' : 'Start here'}</p>
       ${onlySlips ? `<p>Nothing underneath this question came out as a clear
         gap. ${slips.length === 1 ? 'One answer' : 'Some answers'} didn&rsquo;t
         fit: you got ${listOf(slips.map(escape))} wrong, then right with
@@ -1703,10 +1703,16 @@ function report() {
       : nothingBelow ? `<p>You got every question we asked. Everything this
         rests on held up, so there is no gap lower down to go back for &mdash;
         the method itself is the thing to work on:</p>` : ''}
-      ${guess ? `<p>We didn&rsquo;t get far enough to be sure what sits under
-        this one. Of what you did answer, though, this is the first thing that
-        gave way &mdash; so it is the place to start:</p>` : ''}
+      ${guess ? `<p>OwnIt stopped before it could check underneath this one.
+        It&rsquo;s the most basic thing that gave way, so start here:</p>` : ''}
       <p class="gap">${named ? escape(named.skill) : 'We couldn&rsquo;t pin this one down'}</p>
+      <!-- Stopped before reaching the bottom, so the real gap may be lower.
+           Said plainly, and with what to check, so a tutor knows where the
+           walk left off rather than taking this as the last word. -->
+      ${guess && guess.check_below && guess.check_below.length
+        ? `<p class="note deeper">The gap may go deeper than OwnIt checked. A
+           tutor should also check what this rests on:
+           ${listOf(guess.check_below.map(escape))}.</p>` : ''}
       <!-- What they got right, first. It is true, it comes straight off the
            answers, and it changes the sentence entirely: "you did the
            differentiation fine, it was the bracket" is heard, and "you cannot
