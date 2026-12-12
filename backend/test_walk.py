@@ -13,6 +13,18 @@ import walk
 from graph import SKILLS
 from walk import Narrowing, PresentationCheck, SkillResult, diagnose
 
+
+@pytest.fixture(autouse=True)
+def _the_branch_drawn_above(monkeypatch):
+    """These tests are about how the walk moves, not about surds, so they keep
+    the branch drawn above whatever the real graph does. Surds rested on index
+    laws until 2026-12-12, when it became simplifying surds, resting on squares
+    and factor pairs; here it still rests on index laws."""
+    import dataclasses
+    from graph import SKILLS as graph_skills
+    monkeypatch.setitem(graph_skills, "surds",
+                        dataclasses.replace(graph_skills["surds"], needs=("index_laws",)))
+
 # The branch these tests walk, from data/skills.yaml:
 #
 #   exact_form

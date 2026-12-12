@@ -289,10 +289,10 @@ nodes:
 
   - id: recognise_index_form
     name: Spot that an expression needs rewriting as powers
-    level: 6
+    level: 1
     kind: concept
     probe: Given several expressions, pick the ones that must be converted to index form before anything else can be done, and say why.
-    needs: [index_laws, surds]
+    needs: [index_laws]
     note: "Hypothesis, added 2026-08-15 - not yet seen in a student. Mirrors recognise_product and recognise_composite: holding a rule and knowing when to reach for it are separate. Delete this if no student ever fails here while passing index_laws."
 
   - id: rewrite_index_form
@@ -300,7 +300,7 @@ nodes:
     level: 5
     kind: procedure
     probe: Turn roots and fractions such as a square root, or 3 over x squared, into powers of x.
-    needs: [recognise_index_form, index_laws, surds, reciprocal]
+    needs: [index_laws, reciprocal]
     note: "Very common hidden blocker — students who 'can't differentiate' often can't get the expression into a differentiable form."
 
   - id: form_expression_from_context
@@ -314,18 +314,27 @@ nodes:
 
   - id: index_laws
     name: Laws of indices
-    level: 8
+    level: 7
     kind: fact
     probe: Simplify expressions using negative, fractional and zero powers.
     needs: [index_notation, fractions_arith, negatives]
     note: "AQA Nov 2020 Q5: students treated 3 to the power 0 as 3."
 
   - id: surds
-    name: Surds
-    level: 7
+    name: Simplifying surds
+    level: 3
     kind: procedure
-    probe: Convert between root form and index form and simplify.
-    needs: [index_laws]
+    probe: >-
+      Simplify a surd by taking out a square factor, such as sqrt(12) =
+      2sqrt(3), and multiply or add surds, such as sqrt(8) * sqrt(2) = 4. Plain
+      numbers only - no letters. Never asks to convert between root form and
+      index form; that is rewrite_index_form.
+    needs: [squares_and_roots, factor_pairs]
+    note: >-
+      Was "convert between root form and index form", resting on index laws -
+      the same thing as rewrite_index_form - until the chain under a roots and
+      powers question was checked link by link on 2026-12-12. Simplifying
+      sqrt(12) needs square numbers and factor pairs, not index laws.
 
   - id: algebraic_fractions
     name: Algebraic fractions
@@ -417,7 +426,7 @@ nodes:
 
   - id: fractions_arith
     name: Fraction arithmetic
-    level: 9
+    level: 8
     topic: fractions, decimals and percentages
     stage: gcse
     kind: procedure
@@ -563,7 +572,7 @@ nodes:
     stage: gcse
     kind: procedure
     probe: Turn an expression containing roots, fractions and powers into a single simplified index form.
-    needs: [rewrite_index_form, index_laws]
+    needs: [rewrite_index_form, recognise_index_form, index_laws]
 
   - id: evaluate_index
     name: Evaluate a negative, fractional or zero power
@@ -712,7 +721,7 @@ nodes:
 
   - id: squares_and_roots
     name: Squares and square roots
-    level: 2
+    level: 4
     kind: procedure
     probe: >-
       Square a number, find the square root of a square number, and recognise
@@ -1222,7 +1231,7 @@ nodes:
 
   - id: factor_pairs
     name: Factors of a number
-    level: 12
+    level: 11
     kind: fact
     probe: List the pairs of whole numbers that multiply to give a given number.
     needs: []
@@ -1402,7 +1411,7 @@ nodes:
 
   - id: common_denominator
     name: Finding a common denominator
-    level: 10
+    level: 9
     kind: procedure
     probe: >-
       Rewrite two fractions so they share a denominator. Plain numbers only -
@@ -1411,7 +1420,7 @@ nodes:
 
   - id: equivalent_fractions
     name: Equivalent fractions
-    level: 11
+    level: 10
     kind: procedure
     probe: >-
       Write a fraction in an equivalent form, or in its simplest form. Plain
@@ -1420,7 +1429,7 @@ nodes:
 
   - id: reciprocal
     name: What dividing by a fraction does
-    level: 10
+    level: 9
     kind: concept
     probe: >-
       Say why dividing by a fraction is the same as multiplying by its
@@ -1437,7 +1446,7 @@ nodes:
 
   - id: fraction_meaning
     name: What a fraction is
-    level: 12
+    level: 11
     kind: concept
     probe: Say what the top and bottom of a fraction each tell you.
     needs: []

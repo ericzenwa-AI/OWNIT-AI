@@ -1983,6 +1983,6 @@ def test_the_page_says_the_gap_may_go_deeper():
     import pathlib
     page = (pathlib.Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(
         encoding="utf-8")
-    assert "The gap may go deeper than OwnIt checked" in page
+    assert "The gap may go deeper than ownIT checked" in page
     assert "guess.check_below" in page
     assert "'Start here'" in page

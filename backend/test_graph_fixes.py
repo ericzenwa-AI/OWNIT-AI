@@ -155,3 +155,22 @@ def test_checking_the_solving_never_needs_a_fraction_answer():
     assert not fractional
     for skill_id in solving:
         assert "whole number" in SKILLS[skill_id].probe
+
+
+def test_surds_is_simplifying_resting_on_squares_and_factor_pairs():
+    """Was "convert between root and index form" on index laws - the same
+    thing as rewriting in index form. sqrt(12) = 2sqrt(3) needs square numbers."""
+    assert set(SKILLS["surds"].needs) == {"squares_and_roots", "factor_pairs"}
+    assert "index_laws" not in _below("surds")
+
+
+def test_spotting_what_to_rewrite_sits_beside_rewriting_not_under_it():
+    top = SKILLS["simplify_index_expression"].needs
+    assert "recognise_index_form" in top and "rewrite_index_form" in top
+    assert "recognise_index_form" not in SKILLS["rewrite_index_form"].needs
+    assert "surds" not in SKILLS["rewrite_index_form"].needs
+
+
+def test_the_roots_and_powers_chain_is_six_links():
+    asked, diagnosis = _walk("simplify_index_expression", holds=set())
+    assert len(diagnosis.chains[0]) - 1 == 6

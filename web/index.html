@@ -1703,14 +1703,14 @@ function report() {
       : nothingBelow ? `<p>You got every question we asked. Everything this
         rests on held up, so there is no gap lower down to go back for &mdash;
         the method itself is the thing to work on:</p>` : ''}
-      ${guess ? `<p>OwnIt stopped before it could check underneath this one.
+      ${guess ? `<p>ownIT stopped before it could check underneath this one.
         It&rsquo;s the most basic thing that gave way, so start here:</p>` : ''}
       <p class="gap">${named ? escape(named.skill) : 'We couldn&rsquo;t pin this one down'}</p>
       <!-- Stopped before reaching the bottom, so the real gap may be lower.
            Said plainly, and with what to check, so a tutor knows where the
            walk left off rather than taking this as the last word. -->
       ${guess && guess.check_below && guess.check_below.length
-        ? `<p class="note deeper">The gap may go deeper than OwnIt checked. A
+        ? `<p class="note deeper">The gap may go deeper than ownIT checked. A
            tutor should also check what this rests on:
            ${listOf(guess.check_below.map(escape))}.</p>` : ''}
       <!-- What they got right, first. It is true, it comes straight off the

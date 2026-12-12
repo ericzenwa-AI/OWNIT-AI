@@ -1330,8 +1330,8 @@
     "like": "Imagine walking halfway to a wall, then halfway again, then halfway again - you get closer and closer to the wall but never quite past it, and there's a spot you're heading towards."
   },
   "surds": {
-    "what": "A surd is a root left in root form because its value is not a whole number, like sqrt(2) or sqrt(3). You simplify by pulling out any square factors, and you can switch between root form and fractional power form whenever it helps.",
-    "example": "sqrt(50) = sqrt(25*2) = 5sqrt(2). Also sqrt(2) = 2^(1/2).",
+    "what": "A surd is a root left in root form because its value is not a whole number, like sqrt(2) or sqrt(3). You simplify it by pulling out any square factor, and two surds multiply by multiplying the numbers under the roots.",
+    "example": "sqrt(50) = sqrt(25*2) = 5sqrt(2). And sqrt(8) * sqrt(2) = sqrt(16) = 4.",
     "wrong": "Students leave sqrt(50) as is instead of spotting the factor of 25, or they try to simplify sqrt(2)+sqrt(3) into sqrt(5), treating the surd like it splits over addition when it only splits over multiplication.",
     "plain": "Some square roots never turn into a neat whole number, so instead of guessing a rounded answer, you leave the root sign there and tidy it up by pulling out any part that IS a neat square.",
     "like": ""

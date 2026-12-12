@@ -39,7 +39,7 @@ Changed:
   - a place value question with two answers a careful student could defend
   - a unit value question written with letters (C/n)
 
-## Step 3 - What the GCSE specification asks that OwnIt can't start from
+## Step 3 - What the GCSE specification asks that ownIT can't start from
 
 These come from the DfE GCSE subject content, which AQA, Edexcel and OCR all
 follow. Biggest first:
@@ -163,6 +163,6 @@ the GCSE ones by hand.
 
 ## Step 6 - Later
 
-Once students are using OwnIt, test every link against their answers. If B
+Once students are using ownIT, test every link against their answers. If B
 really sits under A, students who get A right almost always get B right. A
 link where many pass A but fail B is wrong.
