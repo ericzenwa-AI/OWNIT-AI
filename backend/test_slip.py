@@ -30,6 +30,9 @@ def _the_branch_drawn_above(monkeypatch):
     from graph import SKILLS as graph_skills
     monkeypatch.setitem(graph_skills, "surds",
                         dataclasses.replace(graph_skills["surds"], needs=("index_laws",)))
+    # And index laws as it was before it was split three ways the same day.
+    monkeypatch.setitem(graph_skills, "index_laws", dataclasses.replace(
+        graph_skills["index_laws"], needs=("index_notation", "fractions_arith", "negatives")))
 
 # The branch walked here, from data/skills.yaml:
 #

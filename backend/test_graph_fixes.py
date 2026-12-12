@@ -174,3 +174,31 @@ def test_spotting_what_to_rewrite_sits_beside_rewriting_not_under_it():
 def test_the_roots_and_powers_chain_is_six_links():
     asked, diagnosis = _walk("simplify_index_expression", holds=set())
     assert len(diagnosis.chains[0]) - 1 == 6
+
+
+def test_index_laws_are_three_skills():
+    """Split on 2026-12-12 so a student stuck on x^3 * x^2 is not walked into
+    fractions, and one stuck on 2^(-3) is not walked into fractional powers."""
+    assert set(SKILLS["index_laws_whole"].needs) == {"index_notation", "multiply_terms"}
+    assert set(SKILLS["index_laws_negative"].needs) == {
+        "index_laws_whole", "negatives", "reciprocal"}
+    assert set(SKILLS["index_laws"].needs) == {"index_laws_whole", "fractions_arith"}
+    assert "fractions_arith" not in _below("index_laws_whole")
+
+
+def test_standard_form_uses_negative_powers_not_fractional():
+    needs = SKILLS["standard_form_multiply_divide"].needs
+    assert "index_laws_negative" in needs and "index_laws" not in needs
+
+
+def test_validity_rests_on_modulus_and_inequalities_not_index_laws():
+    needs = SKILLS["binomial_validity"].needs
+    assert set(needs) == {"modulus_meaning", "solve_linear_inequality"}
+
+
+def test_no_index_law_question_asks_for_a_definition():
+    shelf = pathlib.Path(__file__).resolve().parent.parent / "data" / "question_bank.jsonl"
+    for line in shelf.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r["skill_id"].startswith("index_laws") and not r.get("retired"):
+            assert "correctly states" not in r["question"], r["question"]

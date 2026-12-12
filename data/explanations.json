@@ -616,10 +616,24 @@
     "like": "Knowing where the top of a hill is does not tell you every path that was climbing - you have to look at the slopes either side of it too."
   },
   "index_laws": {
-    "what": "There are a few fixed rules for combining powers: multiplying same bases adds the powers, dividing subtracts them, a power to a power multiplies, anything to the power 0 is 1, and a negative power flips it to the bottom (or top) of a fraction.",
-    "example": "x^3 * x^-5 = x^-2 = 1/x^2. Also (x^2)^3 = x^6, and x^0 = 1.",
-    "wrong": "Students multiply the powers when they should add (turning x^3*x^2 into x^6 instead of x^5), or panic on negative powers and just drop the sign, turning x^-2 into x^2.",
-    "plain": "A power is shorthand for multiplying something by itself. The rules say what happens when you combine two of them on the same thing: the counts add when you multiply and take away when you divide. A count of nought gives one, and a count below nought flips it underneath.",
+    "what": "Fractional powers follow the same laws as whole ones: multiplying adds the powers, dividing subtracts them, and a power of a power multiplies them. The only difference is that the powers are fractions, so you add and subtract fractions.",
+    "example": "x^(1/2) * x^(1/3) = x^(5/6), because 1/2 + 1/3 = 3/6 + 2/6 = 5/6.",
+    "wrong": "Adding the tops and the bottoms: 1/2 + 1/3 is not 2/5. The fractions need a common bottom first.",
+    "plain": "The rules for powers do not change when the powers are fractions - you just have to add the fractions properly.",
+    "like": ""
+  },
+  "index_laws_negative": {
+    "what": "A negative power means one over the positive power, and a power of zero always gives 1. The same add-and-subtract rules still work.",
+    "example": "2^(-3) = 1/2^3 = 1/8. x^(-2) * x^5 = x^3, because -2 + 5 = 3. And 7^0 = 1.",
+    "wrong": "Making the answer negative: 2^(-3) is 1/8, not -8. A negative power flips the number, it does not make it negative.",
+    "plain": "A minus sign on a power means flip it into one over. A power of zero always gives 1.",
+    "like": ""
+  },
+  "index_laws_whole": {
+    "what": "When you multiply two powers of the same letter you add the powers, when you divide you subtract them, and a power of a power multiplies them. Numbers in front are multiplied or divided as normal.",
+    "example": "x^3 * x^2 = x^5, because it is five x's multiplied together. 2x^3 * 3x^2 = 6x^5.",
+    "wrong": "Multiplying the powers when multiplying, so x^3 * x^2 becomes x^6 instead of x^5.",
+    "plain": "A power counts how many times something is multiplied by itself. Multiply two of them and the counts add up.",
     "like": ""
   },
   "index_notation": {

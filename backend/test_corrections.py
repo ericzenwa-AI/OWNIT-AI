@@ -165,5 +165,5 @@ def test_the_admin_page_shows_the_corrections(tmp_path, monkeypatch):
     page = TestClient(api.app).get("/admin/feedback", auth=("", "letmein")).text
 
     assert "What tutors corrected" in page
-    assert "Laws of indices" in page          # named, by its human name
+    assert "Fractional powers" in page          # named, by its human name
     assert "1 called wrong" in page
