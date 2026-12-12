@@ -257,8 +257,8 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(
         api, "identify_entry",
         lambda question, attachment=None, **kw: EntryMatch(
-            skill_id="simplify_index_expression", confidence="high",
-            plain_summary="", reason="", recognised_as="indices"))
+            skill_id="midpoint", confidence="high",
+            plain_summary="", reason="", recognised_as="coordinates"))
     monkeypatch.setattr(bank, "question_for",
                         lambda skill_id, connection=None: (None, _q(f"first {skill_id}")))
     monkeypatch.setattr(bank, "another_question_for",

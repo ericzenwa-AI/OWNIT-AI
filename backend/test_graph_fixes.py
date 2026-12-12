@@ -120,3 +120,38 @@ def test_a_student_who_can_read_points_is_asked_about_halving():
     assert asked.count("halve_a_number") == 2
     assert "surds" not in asked
     assert diagnosis.root_gaps == ["halve_a_number"]
+
+
+def _below(skill_id, seen=None):
+    seen = set() if seen is None else seen
+    for need in SKILLS[skill_id].needs:
+        if need not in seen:
+            seen.add(need)
+            _below(need, seen)
+    return seen
+
+
+def test_roots_and_powers_never_rest_on_algebraic_fractions():
+    """Simplifying roots and using index laws need number fractions - a
+    reciprocal, a fraction as a number - never algebraic ones, which are a
+    separate and harder topic. Resting on them sends a walk up, not down."""
+    for skill_id in ("simplify_index_expression", "rewrite_index_form", "index_laws",
+                     "evaluate_index", "surds", "rationalise_denominator"):
+        assert "algebraic_fractions" not in _below(skill_id), skill_id
+
+
+def test_checking_the_solving_never_needs_a_fraction_answer():
+    """A student who can solve but cannot handle 7/3 would be blamed for the
+    solving, so these skills' questions all have whole-number answers."""
+    import re
+    solving = {"solve_linear", "solve_both_sides", "solve_with_brackets", "form_and_solve"}
+    shelf = pathlib.Path(__file__).resolve().parent.parent / "data" / "question_bank.jsonl"
+    fractional = []
+    for line in shelf.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r["skill_id"] in solving and not r.get("retired"):
+            if re.search(r"\d\s*/\s*\d|\d\.\d", r["correct_option"]):
+                fractional.append(r["question"])
+    assert not fractional
+    for skill_id in solving:
+        assert "whole number" in SKILLS[skill_id].probe

@@ -1,7 +1,7 @@
 # Skill tree review - 2026-12-12
 
 Steps 1-5 of making the tree accurate. Steps 1, 2 and 5 are applied. Step 3 is
-a list of what's missing. Step 4 is proposals waiting for a yes or no on each.
+a list of what's missing. Step 4 is proposals waiting for a yes or no on each; 10 and 11 are decided and applied.
 No API credit was used for any of it.
 
 ## Step 1 - Midpoint (applied)
@@ -121,12 +121,18 @@ kind of mistake as midpoint resting on surds:
    skill too.
 9. *Factorising a quadratic*: x^2 - x - 6 needs factor pairs with signs.
    Add **negatives**.
-10. *Solving with brackets* and *Unknown on both sides*: 9 of their 10
-    questions have fraction answers, such as x = 7/3. Either add **what a
-    fraction means**, or keep their answers whole. Your call.
-11. *Simplify an expression with roots and powers* rests on algebraic
-    fractions. I can't tell from its questions whether GCSE students need
-    that. Your call.
+10. *Solving with brackets* and *Unknown on both sides*: I first said 9 of
+    their 10 questions had fraction answers. That was wrong. The scan had
+    counted fractions among the wrong options, which are fine. Only one
+    question had a fraction answer (x = -7/2). **Decided:** the questions
+    that check solving have whole-number answers, because a fraction answer
+    mixes in a second skill. The one question is retired and replaced, and
+    the four solving skills now say so in their descriptions.
+11. *Simplify an expression with roots and powers* rested on algebraic
+    fractions. **Decided:** roots and powers rest on number fractions where
+    needed (a reciprocal for negative powers), never on algebraic fractions.
+    Both links are changed: this skill and *rewrite in index form*. A test
+    now checks that no roots-or-powers skill reaches algebraic fractions.
 
 **Steps the existing audit already lists as missing for GCSE doorways.**
 These need new skills, not new links. For example:
