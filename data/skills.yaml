@@ -452,7 +452,11 @@ nodes:
     level: 7
     kind: procedure
     probe: Plot and read points on axes.
-    needs: []
+    needs: [negatives]
+    note: >-
+      Had nothing underneath until a test as a student on 2026-12-12: failing
+      it twice ended the walk with nothing below checked, though most of its
+      questions turn on signs - 6 left is -6, the gap from -4 to 2.
 
   - id: gradient_straight_line
     name: Gradient of a straight line
@@ -651,14 +655,66 @@ nodes:
     probe: Find the equation of the line perpendicular to a given line through a stated point.
     needs: [perpendicular_gradients, straight_line_equation, gradient_straight_line]
 
-  - id: midpoint_and_distance
-    name: Midpoint and distance between two points
+  - id: midpoint
+    name: Midpoint of two points
     level: 0
     topic: coordinate geometry
     stage: gcse
     kind: procedure
-    probe: Find the midpoint of two points and the distance between them, leaving the distance in exact form.
-    needs: [coordinates, substitute_expr, surds, fractions_arith]
+    probe: >-
+      Find the midpoint of two points given as coordinates - add the x values
+      and halve, then the y values - including negatives and a total that
+      halves to a .5, such as (2, 3) and (6, 8) giving (4, 5.5). Midpoint only,
+      never the distance as well.
+    needs: [coordinates, negatives, halve_a_number]
+
+  - id: halve_a_number
+    name: Halving a number, odd or negative
+    level: 1
+    kind: procedure
+    probe: >-
+      Halve a whole number, including an odd one that gives a .5 (11 halved is
+      5.5) and a negative one (-7 halved is -3.5). Plain numbers only - no
+      letters and no coordinates.
+    needs: [place_value, negatives]
+
+  - id: midpoint_and_distance
+    name: Distance between two points
+    level: 0
+    topic: coordinate geometry
+    stage: gcse
+    kind: procedure
+    probe: >-
+      Find the distance between two points given as coordinates, leaving it
+      as an exact surd where it is not whole. Distance only, never the
+      midpoint as well.
+    needs: [coordinates, negatives, pythagoras, surds]
+    note: >-
+      Was "midpoint and distance" together, resting on surds, substitution and
+      fraction arithmetic, until a test as a student on 2026-12-12 asked a
+      midpoint question and was walked toward surds. Midpoint is its own skill
+      now. The id is kept so that walks already stored still read.
+
+  - id: pythagoras
+    name: Pythagoras' theorem
+    level: 1
+    topic: geometry
+    stage: gcse
+    kind: procedure
+    probe: >-
+      Find a missing side of a right-angled triangle from the other two - the
+      longest side, or one of the shorter two. Square, add or subtract, square
+      root.
+    needs: [squares_and_roots]
+
+  - id: squares_and_roots
+    name: Squares and square roots
+    level: 2
+    kind: procedure
+    probe: >-
+      Square a number, find the square root of a square number, and recognise
+      a square number. Plain numbers only - no letters.
+    needs: []
 
   # ---- Integration ---------------------------------------------------------
   # Nearly all of its floor already exists, built for differentiation: the

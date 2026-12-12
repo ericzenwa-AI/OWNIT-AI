@@ -587,6 +587,13 @@
     "plain": "Steepness is about how much you climb for every step you take sideways, and the order matters - up over across, never the other way round.",
     "like": "It's like a hill's steepness on a bike ride: how much height you gain divided by how far you've pedalled forward. Swap them round and a gentle hill suddenly looks impossibly steep."
   },
+  "halve_a_number": {
+    "what": "Halving an odd number leaves a half over, which is .5. Halving a negative number keeps the minus sign.",
+    "example": "11 halved is 5.5, because 10 halved is 5 and the 1 left over halved is 0.5. -7 halved is -3.5.",
+    "wrong": "Dropping the half and writing 5, or writing the leftover 1 as .1 to get 5.1. Half of 1 is 0.5, not 0.1.",
+    "plain": "Half of an odd number ends in .5, and half of a negative number is still negative.",
+    "like": ""
+  },
   "highest_common_factor": {
     "what": "The biggest number (or term) that divides exactly into both things you're given, with nothing left over.",
     "example": "HCF of 12 and 18: factors of 12 are 1,2,3,4,6,12; factors of 18 are 1,2,3,6,9,18; the biggest shared one is 6.",
@@ -748,12 +755,19 @@
     "plain": "Line every number up from smallest to biggest first. Then the middle one is the median - and if there are two numbers sharing the middle, you land halfway between them.",
     "like": "Think of people lined up by height at a party. The person standing exactly in the middle of the line is the median - but you have to actually put them in height order first, not just pick whoever happened to be standing in the middle of the room."
   },
+  "midpoint": {
+    "what": "The midpoint of two points is halfway between them. Add the two x values and halve, then add the two y values and halve.",
+    "example": "For (2, 3) and (6, 8): 2 + 6 = 8, half is 4. 3 + 8 = 11, half is 5.5. The midpoint is (4, 5.5).",
+    "wrong": "Forgetting to halve, which gives (8, 11), or rounding 5.5 to 6. A midpoint can be a decimal - halfway between 3 and 8 really is 5.5.",
+    "plain": "Halfway between two points: add the across numbers and halve, add the up numbers and halve.",
+    "like": ""
+  },
   "midpoint_and_distance": {
-    "what": "The midpoint is the average of the x's and the average of the y's - it just finds the point exactly halfway between two points. The distance is Pythagoras in disguise: the gap in x and the gap in y are the two legs of a right triangle, and the distance is the hypotenuse.",
-    "example": "Points (1,2) and (5,8). Midpoint = ((1+5)/2, (2+8)/2) = (3,5). Distance = sqrt((5-1)^2 + (8-2)^2) = sqrt(16+36) = sqrt(52) = 2*sqrt(13).",
-    "wrong": "Students square-root too early, writing sqrt(4^2)+sqrt(6^2) = 4+6 = 10 instead of sqrt(52). Or they leave the answer as a decimal (7.21) when the question asks for exact form, losing marks for a correctly done calculation.",
-    "plain": "The point exactly halfway between two places is just the average of how far along and how far up each one is. The distance between them is figured out the same way you'd work out the diagonal path across a rectangular field, using the sideways gap and the upways gap.",
-    "like": "It is like meeting a friend halfway between your two houses - you average how far east each house is and how far north each house is to find the meeting spot."
+    "what": "The distance between two points is the longest side of a right-angled triangle. Its other two sides are the gap across and the gap up, so use Pythagoras.",
+    "example": "From (1, 2) to (4, 6) the gap across is 3 and the gap up is 4. 3^2 + 4^2 = 25, and the square root of 25 is 5.",
+    "wrong": "Adding the gaps (3 + 4 = 7) instead of their squares, or forgetting the square root and leaving 25.",
+    "plain": "Draw the triangle between the two points and the distance is its slanted side.",
+    "like": ""
   },
   "modal_and_median_class": {
     "what": "With grouped data you can't find an exact mode or median, only which class interval they fall into. The modal class is the one with the highest frequency. The median class is found by locating where the middle position (using total frequency) lands using a running total.",
@@ -971,6 +985,13 @@
     "wrong": "The instinctive wrong move is to differentiate both factors and multiply them, giving dy/dx = 2x*cos(x) for the example above. It survives because it feels like the 'obvious' extension of single-function rules, and students never check it against a case where the two answers actually differ, like x=pi/2, where the real derivative and the wrong one give different numbers.",
     "plain": "When two changing things are multiplied together, their combined rate of change is not just their two rates multiplied. You have to let each one take its turn changing while the other one sits still, then add the two results together.",
     "like": "It is like a rectangle where both the width and the height are growing - the area grows partly because the width grew and partly because the height grew, and you need both parts added together, not just multiplied."
+  },
+  "pythagoras": {
+    "what": "In a right-angled triangle, the square of the longest side equals the squares of the other two sides added together. To find the longest side, add the squares and square root. To find a shorter side, subtract the squares and square root.",
+    "example": "Shorter sides 6 and 8: 36 + 64 = 100, and the square root is 10. Longest side 13 and one side 5: 169 - 25 = 144, and the square root is 12.",
+    "wrong": "Adding the squares when the missing side is a shorter one, or forgetting the square root at the end.",
+    "plain": "The two short sides squared add up to the long side squared.",
+    "like": ""
   },
   "quadratic_sign_between_roots": {
     "what": "A quadratic's sign only changes at its roots, so between two roots it's one sign the whole way through, and outside them it's the other sign - which one is which depends on whether the curve opens upward or downward.",
@@ -1230,6 +1251,13 @@
     "wrong": "Students multiply only the first term inside the bracket, turning it into 3x + 2 = 21, and solve from there to get x = 19/3, which is wrong because the 2 never got multiplied by 3.",
     "plain": "Whatever sits right outside a bracket has to be shared out to everything inside it, not just the first thing it happens to touch.",
     "like": "Like paying for everyone in a group at a restaurant - you cannot cover just the first person's meal and call the bill settled."
+  },
+  "squares_and_roots": {
+    "what": "Squaring a number means multiplying it by itself. The square root goes the other way: the number that squares to give it.",
+    "example": "7 squared is 7 times 7 = 49, so the square root of 49 is 7.",
+    "wrong": "Doubling instead of squaring - 7 squared is 49, not 14.",
+    "plain": "Squared means times itself. Square root means which number times itself gives this.",
+    "like": ""
   },
   "standard_form_add_subtract": {
     "what": "You can't add the front numbers unless the powers of ten match, because they're not counting the same size unit. Rewrite one number so both have the same power, then add or subtract the fronts.",

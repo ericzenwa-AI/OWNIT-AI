@@ -72,3 +72,51 @@ def test_approximating_does_not_need_coefficients():
     needs = SKILLS["binomial_approximation"].needs
     assert "binomial_coefficients" not in needs
     assert "binomial_coefficients_any_power" not in needs
+
+
+def test_midpoint_is_its_own_skill_resting_on_adding_and_halving():
+    """A midpoint question was walked toward surds and substitution, and
+    nothing tested halving an odd total to a .5."""
+    needs = SKILLS["midpoint"].needs
+    assert set(needs) == {"coordinates", "negatives", "halve_a_number"}
+    assert "surds" not in needs
+
+
+def test_distance_rests_on_pythagoras():
+    needs = SKILLS["midpoint_and_distance"].needs
+    assert "pythagoras" in needs
+    assert "substitute_expr" not in needs and "fractions_arith" not in needs
+
+
+def test_coordinates_is_not_the_bottom():
+    """Failing it twice ended the walk with nothing below checked."""
+    assert "negatives" in SKILLS["coordinates"].needs
+
+
+def _walk(entry, holds):
+    import walk
+    from walk import SkillResult
+    asked = []
+
+    def check(skill):
+        asked.append(skill.id)
+        return SkillResult(skill_id=skill.id, held=skill.id in holds, asked=True)
+
+    return asked, walk.diagnose(entry, check=check)
+
+
+def test_failing_coordinates_twice_now_looks_underneath():
+    """The walk from the test, now: coordinates fails, and instead of being
+    named it is looked under - negatives, asked twice before it is named."""
+    asked, diagnosis = _walk("midpoint", holds={"halve_a_number", "place_value"})
+    at = asked.index("coordinates")
+    assert asked[at:] == ["coordinates", "negatives", "negatives"]
+    assert diagnosis.root_gaps == ["negatives"]
+
+
+def test_a_student_who_can_read_points_is_asked_about_halving():
+    asked, diagnosis = _walk(
+        "midpoint", holds={"coordinates", "negatives", "place_value"})
+    assert asked.count("halve_a_number") == 2
+    assert "surds" not in asked
+    assert diagnosis.root_gaps == ["halve_a_number"]

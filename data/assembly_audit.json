@@ -325,10 +325,16 @@
       "evidence": []
     },
     "midpoint_and_distance": {
-      "act": "Apply the midpoint and distance formulas",
+      "act": "Treat the gaps across and up as the two shorter sides and use Pythagoras",
       "modelled": true,
       "missing": "",
-      "evidence": []
+      "evidence": [
+        {
+          "source": "test as a student",
+          "on": "2026-12-12",
+          "detail": "A midpoint question was walked into coordinates and toward surds, and nothing tested adding the coordinates and halving, including halving an odd total to a .5. Midpoint split out with halve_a_number underneath; distance kept on its own with Pythagoras."
+        }
+      ]
     },
     "modal_and_median_class": {
       "act": "Run a cumulative count through the classes to find which one contains the middle value, and read off the class with the largest frequency",
@@ -598,6 +604,24 @@
       "act": "Choose the mantissa between 1 and 10 and the matching index, sign included",
       "modelled": true,
       "missing": "",
+      "evidence": []
+    },
+    "midpoint": {
+      "act": "Add each pair of coordinates and halve each total",
+      "modelled": true,
+      "missing": "",
+      "evidence": [
+        {
+          "source": "test as a student",
+          "on": "2026-12-12",
+          "detail": "A midpoint question was walked into coordinates and toward surds, and nothing tested adding the coordinates and halving, including halving an odd total to a .5. Midpoint split out with halve_a_number underneath; distance kept on its own with Pythagoras."
+        }
+      ]
+    },
+    "pythagoras": {
+      "act": "Decide which side is missing, then add or subtract the squares and square root",
+      "modelled": false,
+      "missing": "Choosing between adding and subtracting - whether the missing side is the longest - is in no node; squares_and_roots covers only the arithmetic.",
       "evidence": []
     }
   },
