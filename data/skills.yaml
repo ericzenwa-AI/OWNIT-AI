@@ -1295,7 +1295,7 @@ nodes:
     level: 1
     kind: procedure
     probe: Work out the cost or size of a single item from the cost of several.
-    needs: []
+    needs: [place_value]
 
   - id: percentage_of_amount
     name: Percentage of an amount
