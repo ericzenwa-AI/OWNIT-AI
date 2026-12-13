@@ -202,3 +202,30 @@ def test_no_index_law_question_asks_for_a_definition():
         r = json.loads(line)
         if r["skill_id"].startswith("index_laws") and not r.get("retired"):
             assert "correctly states" not in r["question"], r["question"]
+
+
+def test_statistics_and_probability_are_not_walked_into_fraction_arithmetic():
+    """Approved 2026-12-13: none of these does any adding, multiplying or
+    dividing of fractions, so a walk from them must not go there directly."""
+    for skill_id, instead in (
+            ("probability_of_an_event", "equivalent_fractions"),
+            ("probability_from_data", "equivalent_fractions"),
+            ("median_of_a_list", "halve_a_number"),
+            ("mean_of_a_list", "divide_to_decimal"),
+            ("mean_from_frequency_table", "divide_to_decimal")):
+        needs = SKILLS[skill_id].needs
+        assert "fractions_arith" not in needs and instead in needs, skill_id
+
+
+def test_ordering_a_list_is_decimals_and_negatives_only():
+    assert set(SKILLS["order_a_list"].needs) == {"place_value", "negatives"}
+    shelf = pathlib.Path(__file__).resolve().parent.parent / "data" / "question_bank.jsonl"
+    for line in shelf.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r["skill_id"] == "order_a_list" and not r.get("retired"):
+            assert "/" not in r["question"] and "%" not in r["question"], r["question"]
+
+
+def test_fraction_to_decimal_is_top_divided_by_bottom():
+    needs = SKILLS["fraction_to_decimal"].needs
+    assert "fraction_meaning" in needs and "divide_to_decimal" in needs

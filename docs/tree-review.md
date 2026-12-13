@@ -1,7 +1,7 @@
 # Skill tree review - 2026-12-12
 
 Steps 1-5 of making the tree accurate. Steps 1, 2 and 5 are applied. Step 3 is
-a list of what's missing. Step 4 is proposals waiting for a yes or no on each; 10 and 11 are decided and applied.
+a list of what's missing. Step 4's eleven proposals were all approved and applied on 2026-12-13.
 No API credit was used for any of it.
 
 ## Step 1 - Midpoint (applied)
@@ -80,7 +80,12 @@ follow. Biggest first:
 Suggested order: geometry and the number gaps first, because they carry the
 most Foundation marks.
 
-## Step 4 - Links that don't match how the question is done (for you to approve)
+## Step 4 - Links that don't match how the question is done (all applied)
+
+Applied with three additions: no probability question subtracted from 1, so
+nothing needed fraction arithmetic kept; the two ordering questions with
+fractions or percentages were retired and replaced, since they also had
+negatives; fraction to decimal also rests on dividing to a decimal.
 
 I wrote out how each of the GCSE doorway questions is actually solved and
 compared it with what each one rests on. Each line says what I'd change and

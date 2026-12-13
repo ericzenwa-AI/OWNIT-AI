@@ -541,7 +541,7 @@ nodes:
     stage: gcse
     kind: procedure
     probe: Factorise a quadratic into two brackets.
-    needs: [expand_brackets, factor_pairs]
+    needs: [expand_brackets, factor_pairs, negatives]
 
   - id: null_factor
     name: Product equals zero
@@ -611,7 +611,7 @@ nodes:
     stage: gcse
     kind: procedure
     probe: Work out the value of a number raised to a negative, fractional or zero index.
-    needs: [index_laws_negative, index_laws, fractions_arith, negatives]
+    needs: [index_laws_negative, index_laws, fractions_arith, negatives, squares_and_roots]
 
   - id: solve_index_equation
     name: Solve an equation with the unknown in the index
@@ -710,9 +710,24 @@ nodes:
       never the distance as well.
     needs: [coordinates, negatives, halve_a_number]
 
+  - id: divide_to_decimal
+    name: Dividing to a decimal
+    level: 3
+    kind: procedure
+    probe: >-
+      Divide one whole number by another where the answer is a decimal that
+      ends, such as 23 / 4 = 5.75 or 3 / 8 = 0.375, carrying the remainder on
+      past the decimal point. Plain numbers only - no letters, no fractions to
+      simplify.
+    needs: [place_value]
+    note: >-
+      Added on 2026-12-12 for the mean and for fraction to decimal, which
+      rested on fraction arithmetic though the work in them is dividing a
+      total by a count, or a top by a bottom, to a decimal.
+
   - id: halve_a_number
     name: Halving a number, odd or negative
-    level: 1
+    level: 2
     kind: procedure
     probe: >-
       Halve a whole number, including an odd one that gives a .5 (11 halved is
@@ -750,12 +765,13 @@ nodes:
     needs: [squares_and_roots]
 
   - id: squares_and_roots
-    name: Squares and square roots
+    name: Squares, cubes and roots
     level: 4
     kind: procedure
     probe: >-
-      Square a number, find the square root of a square number, and recognise
-      a square number. Plain numbers only - no letters.
+      Square or cube a number, find the square root of a square number or the
+      cube root of a cube number, and recognise a square number. Plain numbers
+      only - no letters.
     needs: []
 
   # ---- Integration ---------------------------------------------------------
@@ -1360,7 +1376,7 @@ nodes:
 
   - id: percentage_as_decimal
     name: Percentages as decimals
-    level: 5
+    level: 2
     kind: procedure
     probe: Write a percentage as a decimal and back again.
     needs: [place_value]
@@ -1423,7 +1439,7 @@ nodes:
 
   - id: convert_fdp
     name: Converting between fractions, decimals and percentages
-    level: 4
+    level: 1
     topic: fractions, decimals and percentages
     stage: gcse
     kind: procedure
@@ -1432,7 +1448,7 @@ nodes:
 
   - id: order_fdp
     name: Ordering fractions, decimals and percentages
-    level: 3
+    level: 0
     topic: fractions, decimals and percentages
     stage: gcse
     kind: procedure
@@ -1469,10 +1485,10 @@ nodes:
 
   - id: fraction_to_decimal
     name: Fractions as decimals
-    level: 5
+    level: 2
     kind: procedure
     probe: Write a fraction as a decimal, including one that does not terminate.
-    needs: [place_value]
+    needs: [place_value, fraction_meaning, divide_to_decimal]
 
   - id: fraction_meaning
     name: What a fraction is
@@ -1487,7 +1503,7 @@ nodes:
 
   - id: place_value
     name: Place value
-    level: 6
+    level: 4
     kind: concept
     probe: Say what each digit in a decimal is worth.
     needs: []
@@ -1833,7 +1849,7 @@ nodes:
     probe: >-
       Find the mean of a short list of numbers, including one with a decimal
       or a negative in it.
-    needs: [what_an_average_is, fractions_arith, bidmas]
+    needs: [what_an_average_is, divide_to_decimal, bidmas, negatives]
 
   - id: median_of_a_list
     name: Median of a list of numbers
@@ -1844,7 +1860,7 @@ nodes:
     probe: >-
       Find the median of a list given out of order, with an even number of
       values at least once so the middle two have to be averaged.
-    needs: [what_an_average_is, order_a_list, fractions_arith]
+    needs: [what_an_average_is, order_a_list, halve_a_number]
 
   - id: mode_and_range
     name: Mode and range
@@ -1877,7 +1893,7 @@ nodes:
     probe: >-
       Find the mean from an ungrouped frequency table, where the frequencies
       are not all the same.
-    needs: [read_a_frequency_table, multiply_by_frequency, fractions_arith]
+    needs: [read_a_frequency_table, multiply_by_frequency, divide_to_decimal]
 
   - id: modal_and_median_class
     name: Modal and median class
@@ -1888,7 +1904,7 @@ nodes:
     probe: >-
       From a grouped frequency table, give the modal class and say which
       class the median falls in.
-    needs: [read_a_frequency_table, order_a_list, what_an_average_is]
+    needs: [read_a_frequency_table, what_an_average_is]
 
   - id: choose_the_average
     name: Which average to use
@@ -1908,7 +1924,7 @@ nodes:
     probe: >-
       Say what an average is doing: one number standing in for a whole set,
       so two sets can be compared without listing everything.
-    needs: [fraction_meaning]
+    needs: []
     note: >-
       Separated from working one out deliberately. A student can compute a
       mean perfectly and still not know what it is for, which is exactly the
@@ -1921,7 +1937,7 @@ nodes:
     probe: >-
       Put a short list in order of size, including decimals and negatives
       mixed together.
-    needs: [place_value, negatives, order_fdp]
+    needs: [place_value, negatives]
     note: >-
       The assembly step for the median. The arithmetic of "take the middle
       one" is nothing; taking the middle of the list as written, before
@@ -1988,7 +2004,7 @@ nodes:
     probe: >-
       Find the probability of one event from equally likely outcomes, and
       give it as a fraction in its simplest form.
-    needs: [what_probability_means, count_the_outcomes, fractions_arith]
+    needs: [what_probability_means, count_the_outcomes, equivalent_fractions]
 
   - id: complement_probability
     name: The probability of it not happening
@@ -2021,7 +2037,7 @@ nodes:
     probe: >-
       Work out a probability from a frequency table of what actually
       happened, rather than from equally likely outcomes.
-    needs: [what_probability_means, read_a_frequency_table, fractions_arith]
+    needs: [what_probability_means, read_a_frequency_table, equivalent_fractions]
 
   - id: either_event
     name: One thing or another

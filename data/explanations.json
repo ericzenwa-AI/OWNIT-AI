@@ -300,6 +300,13 @@
     "plain": "If five items cost a certain amount, one item costs a fifth of that. Work out what one single thing costs first, then scale up to however many you actually need.",
     "like": "Like working out the price of one can of drink from a multipack, then working out what a bigger multipack would cost."
   },
+  "divide_to_decimal": {
+    "what": "When one whole number does not go exactly into another, you can keep dividing past the decimal point. Put a decimal point and some zeros after the number you are dividing, and carry each remainder on.",
+    "example": "23 / 4: 4 goes into 23 five times, remainder 3. Carry the 3 on to make 30 tenths: 4 goes 7 times, remainder 2. Then 20 hundredths: 4 goes 5 times. So 23 / 4 = 5.75.",
+    "wrong": "Writing the remainder straight after the point, so 23 / 4 becomes 5.3. The remainder 3 is three quarters of one, which is 0.75, not 0.3.",
+    "plain": "If it does not divide exactly, keep going past the decimal point instead of stopping at a remainder.",
+    "like": ""
+  },
   "domain_and_range": {
     "what": "The domain is every value you're allowed to feed into a function - what x can be. The range is every value that can come out the other end - what f(x) can be. They describe input and output separately, and one doesn't automatically tell you the other.",
     "example": "For f(x) = x^2 with domain all real numbers, the range is f(x) >= 0, because squaring anything never gives a negative result.",
@@ -1267,8 +1274,8 @@
     "like": "Like paying for everyone in a group at a restaurant - you cannot cover just the first person's meal and call the bill settled."
   },
   "squares_and_roots": {
-    "what": "Squaring a number means multiplying it by itself. The square root goes the other way: the number that squares to give it.",
-    "example": "7 squared is 7 times 7 = 49, so the square root of 49 is 7.",
+    "what": "Squaring a number means multiplying it by itself, and cubing means multiplying three of it together. The square root and cube root go the other way: the number that squares or cubes to give it.",
+    "example": "7 squared is 7 times 7 = 49, so the square root of 49 is 7. 4 cubed is 4 times 4 times 4 = 64, so the cube root of 64 is 4.",
     "wrong": "Doubling instead of squaring - 7 squared is 49, not 14.",
     "plain": "Squared means times itself. Square root means which number times itself gives this.",
     "like": ""
