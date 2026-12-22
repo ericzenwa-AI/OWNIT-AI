@@ -52,10 +52,8 @@ def test_the_page_is_served(client):
     assert "Eric Ezenwa" in response.text
 
 
-def test_the_photo_is_kept_off_the_page_but_ready(client):
-    """Eric asked for the photo to stay off for now; the file is kept so
-    putting it back is one line."""
-    assert "eric.jpg" not in client.get("/tutor").text
+def test_the_photo_the_page_shows_is_served(client):
+    assert 'src="/eric.jpg"' in client.get("/tutor").text
     photo = client.get("/eric.jpg")
     assert photo.status_code == 200
     assert photo.headers["content-type"] == "image/jpeg"
@@ -73,8 +71,15 @@ def test_the_confirmed_details_are_on_the_page():
     for fact in ("£25 per hour", "Monday to Saturday", "9am to 8pm UK time",
                  "Not available on Sundays", "Further Maths",
                  "AQA, OCR and Edexcel", "drericezenwa@gmail.com",
-                 "Message me on WhatsApp"):
+                 "Message me on WhatsApp", "All subjects, all levels",
+                 "Maths and English tutor"):
         assert fact in visible, fact
+
+
+def test_maths_is_always_written_with_a_capital_m():
+    """Eric's choice for this page. The web address is the one exception."""
+    visible = read(PAGE).visible
+    assert "maths" not in visible.replace("ownitmaths.com", "")
 
 
 def test_whatsapp_opens_the_chat_without_printing_the_number():
