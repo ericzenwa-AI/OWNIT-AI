@@ -52,6 +52,14 @@ def test_the_page_is_served(client):
     assert "Eric Ezenwa" in response.text
 
 
+def test_the_photo_the_page_shows_is_served(client):
+    assert 'src="/eric.jpg"' in client.get("/tutor").text
+    photo = client.get("/eric.jpg")
+    assert photo.status_code == 200
+    assert photo.headers["content-type"] == "image/jpeg"
+    assert len(photo.content) < 150_000  # small enough to load fast on a phone
+
+
 def test_ownit_is_always_called_beta():
     visible = read(PAGE).visible
     assert visible.count("ownIT") >= 2

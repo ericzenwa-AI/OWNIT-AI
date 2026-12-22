@@ -2163,3 +2163,12 @@ def icon(request: Request):
     if not path.exists():
         raise HTTPException(404, "No icon has been built.")
     return FileResponse(path, media_type=kind, headers=ICON_CACHE)
+
+
+@app.get("/eric.jpg", include_in_schema=False)
+def tutor_photo():
+    """Eric's photo on /tutor. Named, like the icons, so nothing else in web/ leaks."""
+    path = WEB / "eric.jpg"
+    if not path.exists():
+        raise HTTPException(404, "No photo.")
+    return FileResponse(path, media_type="image/jpeg", headers=ICON_CACHE)

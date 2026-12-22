@@ -82,7 +82,14 @@
   .button:disabled { opacity: 0.6; cursor: default; }
   .buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
-  .hero { padding-block: 3.5rem 2.5rem; }
+  .hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 2rem; align-items: center;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+  .hero .photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px;
+                 border: 1px solid var(--line); box-shadow: var(--lift); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+    .hero .photo { max-width: 18rem; order: -1; }
+  }
   .hero .kicker { color: var(--faint); font-size: 0.9rem; margin-bottom: 0.8rem; }
   .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08;
              letter-spacing: -0.035em; font-weight: 500; margin: 0 0 1.2rem; }
@@ -147,6 +154,7 @@
 </nav>
 
 <header class="hero">
+  <div>
   <div class="kicker">Online tutoring &middot; Maths and English</div>
   <h1>Eric Ezenwa, online maths and English tutor</h1>
   <p class="lede">GCSE and A-level maths, and Key Stage 3 to GCSE English.
@@ -156,6 +164,9 @@
     <a class="button primary" href="#enquire">Send an enquiry</a>
     <a class="button secondary" href="/start" data-track="cta_start">Try ownIT free <span class="beta">beta</span></a>
   </div>
+  </div>
+  <img class="photo" src="/eric.jpg" width="640" height="640"
+       alt="Eric Ezenwa pointing at a board while teaching">
 </header>
 
 <div class="facts">
