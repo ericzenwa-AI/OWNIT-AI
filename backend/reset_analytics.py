@@ -10,6 +10,8 @@ to lose, and it cannot be talked into it:
 
   waitlist        people who typed their email in. Irreplaceable - there is no
                   copy of that anywhere else, and no way to ask again.
+  enquiry         people asking for tutoring on /tutor. Lost, they are lost
+                  customers.
   question_bank   the shelf. Committed to the repository as well, so it would
                   come back, but only after paying a model to rewrite every
                   question it could not find.
@@ -59,7 +61,7 @@ SAID = ["feedback", "comments", "unplaced"]
 # Not deletable from here at any flag. If you genuinely want these gone, do it
 # deliberately somewhere else - this file is run in a hurry, on production, by
 # someone who wants a clean funnel.
-NEVER = {"waitlist", "question_bank"}
+NEVER = {"waitlist", "question_bank", "enquiry"}
 
 
 def counts(connection, tables) -> dict[str, int]:

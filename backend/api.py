@@ -130,6 +130,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 PAGE = WEB / "index.html"
 LANDING = WEB / "landing.html"
 STUDENT_PAGE = WEB / "student.html"
+TUTOR_PAGE = WEB / "tutor.html"
 
 # Every start is a call to the best model, so every start costs money, and the
 # page is public with no sign-in. Without a ceiling, one script - or one class
@@ -248,6 +249,17 @@ class WaitlistRequest(BaseModel):
     # What they are studying, in their words. Optional, and the most useful
     # thing on the form for deciding which topic to build next.
     studying: str | None = Field(None, max_length=300)
+
+
+class EnquiryRequest(BaseModel):
+    name: str = Field(max_length=120)
+    email: str = Field(max_length=254)
+    # Who the lessons are for and the level, in their words. Optional.
+    level: str | None = Field(None, max_length=300)
+    message: str = Field(max_length=4000)
+    # Hidden on the page. A person never fills it in; a spam bot fills in
+    # every box it finds.
+    website: str | None = Field(None, max_length=300)
 
 
 class CommentRequest(BaseModel):
@@ -992,6 +1004,44 @@ def waitlist(request: WaitlistRequest) -> dict:
     }
 
 
+@app.post("/api/enquiry")
+def enquiry(request: EnquiryRequest) -> dict:
+    """A tutoring enquiry from /tutor: saved, then emailed to Eric."""
+    thanks = {"sent": True,
+              "message": "Thank you. I'll reply by email."}
+
+    # The hidden box was filled in, so this is a bot. Say thank you anyway, so
+    # it learns nothing, and keep nothing.
+    if (request.website or "").strip():
+        return thanks
+
+    name = request.name.strip()
+    email = request.email.strip()
+    message = request.message.strip()
+    if not name:
+        raise HTTPException(400, "Please add your name.")
+    if not EMAIL.match(email):
+        raise HTTPException(400, "That does not look like an email address.")
+    if not message:
+        raise HTTPException(400, "Please say a little about what you're looking for.")
+
+    connection = store.connect()
+    try:
+        store.add_enquiry(connection, name=name, email=email,
+                          level=request.level, message=message)
+    finally:
+        connection.close()
+
+    # Same reasoning as the waitlist: it is saved already, so an email problem
+    # must never turn a real enquiry into an error on their screen.
+    try:
+        notify.tutoring_enquiry(name, email, request.level, message)
+    except Exception as error:  # noqa: BLE001 - never fail an enquiry over this
+        log.warning("could not send the enquiry notification: %s", error)
+
+    return thanks
+
+
 @app.post("/api/comment")
 def comment(request: CommentRequest) -> dict:
     """Take a comment from someone who has not just run a diagnosis.
@@ -1145,6 +1195,7 @@ def admin_feedback(request: Request) -> str:
         rows = store.everything_said(connection)
         waiting = store.waitlist_size(connection)
         joined = store.waitlist(connection)
+        asked_for_lessons = store.enquiries(connection)
         judged = store.corrections(connection)
         suspects = store.suspect_edges(connection)
     finally:
@@ -1207,6 +1258,14 @@ def admin_feedback(request: Request) -> str:
         f'<div class="when">{out(row["created_at"])[:16]}</div></li>'
         for row in joined
     ) or '<li class="none">Nobody has signed up yet.</li>'
+
+    lesson_requests = "".join(
+        f'<li><div class="email">{out(row["name"])} &middot; {out(row["email"])}</div>'
+        f'<div class="about">{out(row["level"]) or "&mdash;"}</div>'
+        f'<div class="about">{out(row["message"])}</div>'
+        f'<div class="when">{out(row["created_at"])[:16]}</div></li>'
+        for row in asked_for_lessons
+    ) or '<li class="none">No tutoring enquiries yet.</li>'
 
     # The only evidence there is about whether the graph's links are real.
     # Every one of them is a guess, and eval.py cannot check them because it
@@ -1298,6 +1357,9 @@ have nothing checking them but the reasoning that built them.</p>
 <h1>Waitlist</h1>
 <p class="count">{waiting} signed up</p>
 <ul>{signups}</ul>
+<h1>Tutoring enquiries</h1>
+<p class="count">{len(asked_for_lessons)} from /tutor</p>
+<ul>{lesson_requests}</ul>
 {corrections_html}
 """
 
@@ -2048,6 +2110,12 @@ def for_students(request: Request):
     if not STUDENT_PAGE.exists():
         return _page(LANDING, request)
     return _page(STUDENT_PAGE, request)
+
+
+@app.get("/tutor")
+def tutoring(request: Request):
+    """Eric's tutoring page: who he is, what he teaches, and an enquiry form."""
+    return _page(TUTOR_PAGE, request)
 
 
 @app.get("/")

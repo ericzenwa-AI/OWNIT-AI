@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Ezenwa &mdash; online maths and English tutor</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://ownitmaths.com/tutor">
+<meta name="description" content="Online GCSE and A-level maths tutoring, and Key Stage 3 to GCSE English, with Eric Ezenwa. DBS checked. Tutoring online since 2020.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
+
+<style>
+  /* Same colours and type as the front page, so it reads as one site. Every
+     fact on this page was given by Eric: nothing here is filled in by guess.
+     Price, availability and the business email address are left off until
+     he gives them. */
+  :root {
+    --bg:      #F8F8F8;
+    --card:    #FFFFFF;
+    --sunk:    #F0F0F2;
+    --ink:     #0B0B0D;
+    --muted:   #4A4D55;
+    --faint:   #6B6E76;
+    --line:    #E6E6EA;
+    --accent:  #0071E3;
+    --on-accent: #FFFFFF;
+    --good:    #2F6B4F;
+    --bad:     #8C3B2E;
+    --lift: 0 1px 2px rgba(11, 11, 13, 0.04), 0 10px 30px -10px rgba(11, 11, 13, 0.12);
+    --shell: 60rem;
+    --sans: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0B0D; --card: #151518; --sunk: #111113; --ink: #F2F2F4;
+      --muted: #A6A9B1; --faint: #82858D; --line: #26262B;
+      --accent: #3D9BFF; --on-accent: #0B0B0D; --good: #7FC4A8; --bad: #F0957C;
+      --lift: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0B0D; --card: #151518; --sunk: #111113; --ink: #F2F2F4;
+    --muted: #A6A9B1; --faint: #82858D; --line: #26262B;
+    --accent: #3D9BFF; --on-accent: #0B0B0D; --good: #7FC4A8; --bad: #F0957C;
+    --lift: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; padding-inline: 20px;
+  }
+  .shell { max-width: var(--shell); margin-inline: auto; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); }
+
+  nav { display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding-block: 1.1rem; }
+  .wordmark { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em;
+              color: var(--ink); text-decoration: none; }
+  .wordmark span { color: var(--accent); }
+  nav .links { display: flex; align-items: center; gap: 1.2rem; }
+  nav .links a.quiet { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0.7rem 1.3rem; border-radius: 999px;
+    font: inherit; font-weight: 500; font-size: 1rem; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+  }
+  .button.primary { background: var(--accent); color: var(--on-accent); }
+  .button.secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .button.small { min-height: 36px; padding: 0.4rem 1rem; font-size: 0.92rem; }
+  .button:disabled { opacity: 0.6; cursor: default; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+  .hero { padding-block: 3.5rem 2.5rem; }
+  .hero .kicker { color: var(--faint); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08;
+             letter-spacing: -0.035em; font-weight: 500; margin: 0 0 1.2rem; }
+  .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted);
+                max-width: 40rem; margin-bottom: 1.8rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+           gap: 0.8rem; margin-bottom: 3.5rem; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 1rem 1.1rem; box-shadow: var(--lift); }
+  .fact strong { display: block; font-size: 1.05rem; font-weight: 600; }
+  .fact span { color: var(--muted); font-size: 0.92rem; }
+
+  section { padding-block: 2.2rem; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em;
+       font-weight: 500; margin: 0 0 1.2rem; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+          padding: 1.3rem 1.4rem; box-shadow: var(--lift); }
+  .card h3 { margin: 0 0 0.6rem; font-size: 1.15rem; font-weight: 600; }
+  .card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+  .card li { margin-bottom: 0.3rem; }
+  .muted { color: var(--muted); }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.2rem; max-width: 42rem; }
+  .steps li { counter-increment: step; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem;
+                      width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--sunk);
+                      border: 1px solid var(--line); display: grid; place-items: center;
+                      font-size: 0.9rem; font-weight: 600; }
+  .beta { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+          text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 999px;
+          border: 1px solid var(--line); color: var(--muted); vertical-align: middle; }
+
+  form { display: grid; gap: 0.9rem; max-width: 36rem; }
+  label { display: grid; gap: 0.3rem; font-size: 0.95rem; font-weight: 500; }
+  label small { color: var(--faint); font-weight: 400; }
+  input, textarea {
+    font: inherit; font-size: 1rem; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.8rem; width: 100%;
+  }
+  textarea { min-height: 8rem; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .said { min-height: 1.4em; font-size: 0.95rem; }
+  .said.ok { color: var(--good); }
+  .said.bad { color: var(--bad); }
+  .small-print { color: var(--faint); font-size: 0.85rem; }
+
+  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line);
+           color: var(--faint); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav>
+  <a class="wordmark" href="/">own<span>IT</span></a>
+  <div class="links">
+    <a class="quiet" href="/start" data-track="cta_start">Try ownIT</a>
+    <a class="button primary small" href="#enquire">Enquire</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Online tutoring &middot; Maths and English</div>
+  <h1>Eric Ezenwa, online maths and English tutor</h1>
+  <p class="lede">GCSE and A-level maths, and Key Stage 3 to GCSE English.
+    When a student is stuck, I find what&rsquo;s missing underneath the question,
+    so lessons fix the cause, not just the one question.</p>
+  <div class="buttons">
+    <a class="button primary" href="#enquire">Send an enquiry</a>
+    <a class="button secondary" href="/start" data-track="cta_start">Try ownIT free <span class="beta">beta</span></a>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="fact"><strong>Online since 2020</strong><span>Tutoring online for over five years</span></div>
+  <div class="fact"><strong>Around 50 students</strong><span>GCSE, A-level, university and adult learners</span></div>
+  <div class="fact"><strong>DBS checked (2021)</strong><span>Certificate issued 2021</span></div>
+  <div class="fact"><strong>Imperium Education</strong><span>Tutor with this UK tutoring company since November 2021</span></div>
+</div>
+
+<section>
+  <h2>What I teach</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Maths</h3>
+      <ul>
+        <li>GCSE, Foundation and Higher</li>
+        <li>A-level</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>English</h3>
+      <ul>
+        <li>Key Stage 3 to GCSE</li>
+        <li>AQA</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:1rem">All lessons are online.</p>
+</section>
+
+<section>
+  <h2>How I teach maths</h2>
+  <p class="muted" style="max-width:42rem">Most students who are stuck on a question
+    aren&rsquo;t bad at maths. Something underneath it is missing: a skill the
+    question quietly relies on. Fixing that is what makes the next question
+    possible too.</p>
+  <ol class="steps">
+    <li><strong>Find the gap.</strong> We start from the question you&rsquo;re stuck on
+      and check the skills underneath it, one at a time, until we find the one
+      that gives way.</li>
+    <li><strong>Close it.</strong> We work on that skill until it holds.</li>
+    <li><strong>Climb back up.</strong> Step by step, back to the question you
+      started with, until you can do it yourself.</li>
+  </ol>
+  <div class="card" style="max-width:42rem">
+    <h3>ownIT <span class="beta">beta</span></h3>
+    <p class="muted">To find the gap, I built <a href="/start" data-track="cta_start">ownIT</a>,
+      a maths diagnostic that does this check one question at a time. It&rsquo;s in
+      beta, and you can try it free before booking anything.</p>
+    <a class="button secondary small" href="/start" data-track="cta_start">Try ownIT</a>
+  </div>
+</section>
+
+<section>
+  <h2>Qualifications</h2>
+  <div class="two">
+    <div class="card">
+      <h3>MSc Data Science and Computational Intelligence</h3>
+      <p class="muted" style="margin:0">Merit &middot; Coventry University</p>
+    </div>
+    <div class="card">
+      <h3>BSc (Hons) Computer Science</h3>
+      <p class="muted" style="margin:0">2:1 &middot; Coventry University</p>
+    </div>
+  </div>
+</section>
+
+<section id="enquire">
+  <h2>Send an enquiry</h2>
+  <p class="muted" style="max-width:36rem">Tell me who the lessons are for and what
+    you&rsquo;d like help with. Ask about times and prices here too.</p>
+  <form id="enquiry-form" novalidate>
+    <label>Your name
+      <input id="name" name="name" autocomplete="name" maxlength="120" required>
+    </label>
+    <label>Your email
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <label>Who the lessons are for, and what level <small>(optional)</small>
+      <input id="level" name="level" maxlength="300" placeholder="e.g. my son, Year 11, GCSE Higher maths">
+    </label>
+    <label>What would you like help with?
+      <textarea id="message" name="message" maxlength="4000" required></textarea>
+    </label>
+    <div class="trap" aria-hidden="true">
+      <label>Leave this empty <input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div class="buttons"><button class="button primary" id="send" type="submit">Send enquiry</button></div>
+    <div class="said" id="said" role="status"></div>
+    <p class="small-print">I&rsquo;ll only use your details to reply to this enquiry.</p>
+  </form>
+</section>
+
+<footer>
+  <p>Eric Ezenwa &middot; online tutoring &middot; <a href="/">ownIT</a> is in beta.</p>
+</footer>
+
+</div>
+
+<script>
+// ---- Counting what gets pressed (same tracker as the other pages) ---------
+function track(name, detail) {
+  try {
+    const body = JSON.stringify({
+      name: name, page: location.pathname, detail: detail || null});
+    if (navigator.sendBeacon) {
+      const sent = navigator.sendBeacon(
+        '/api/event', new Blob([body], {type: 'application/json'}));
+      if (sent) return;
+    }
+    fetch('/api/event', {
+      method: 'POST', keepalive: true,
+      headers: {'Content-Type': 'application/json'}, body: body});
+  } catch (error) { /* counting is never worth an error */ }
+}
+
+document.addEventListener('click', event => {
+  const pressed = event.target.closest('[data-track]');
+  if (pressed) track(pressed.dataset.track, (pressed.textContent || '').trim().slice(0, 60));
+});
+
+// ---- The enquiry form ------------------------------------------------------
+const form = document.getElementById('enquiry-form');
+const said = document.getElementById('said');
+const send = document.getElementById('send');
+const value = id => document.getElementById(id).value.trim();
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!value('name')) return say('Please add your name.', false);
+  if (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(value('email'))) {
+    return say('Please check your email address.', false);
+  }
+  if (!value('message')) return say('Please say a little about what you need.', false);
+
+  send.disabled = true;
+  say('Sending...', true);
+  try {
+    const response = await fetch('/api/enquiry', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        name: value('name'), email: value('email'),
+        level: value('level') || null, message: value('message'),
+        website: value('website') || null,
+      }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      send.disabled = false;
+      return say(data.detail || 'That did not send. Try again in a moment.', false);
+    }
+    form.querySelectorAll('input, textarea').forEach(i => i.disabled = true);
+    send.textContent = 'Sent';
+    say(data.message || 'Thank you. I will reply by email.', true);
+    track('enquiry_sent');
+  } catch (error) {
+    send.disabled = false;
+    say('That did not send. Check your connection and try again.', false);
+  }
+});
+
+function say(text, good) {
+  said.textContent = text;
+  said.className = 'said ' + (good ? 'ok' : 'bad');
+}
+</script>
+</body>
+</html>

@@ -171,6 +171,19 @@ def check() -> dict:
     return {"configured": True, "sent": True, "why": None, **where}
 
 
+def tutoring_enquiry(name: str, email: str, level: str | None, message: str) -> None:
+    """Someone asked about lessons on /tutor."""
+    tell(
+        subject=f"Tutoring enquiry from {name}",
+        body=(
+            f"{name} ({email}) sent an enquiry from ownitmaths.com/tutor.\n\n"
+            f"Who and what level: {(level or '').strip() or '(they did not say)'}\n\n"
+            f"Message:\n{message}\n\n"
+            f"Reply to: {email}\n"
+        ),
+    )
+
+
 def someone_joined(email: str, studying: str | None, total: int) -> None:
     """A new name on the waitlist."""
     teaches = (studying or "").strip() or "(they did not say)"

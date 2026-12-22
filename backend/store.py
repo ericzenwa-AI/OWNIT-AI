@@ -320,6 +320,18 @@ CREATE TABLE IF NOT EXISTS waitlist (
     studying   TEXT
 );
 
+-- Tutoring enquiries from /tutor. Somebody asking for lessons: as
+-- irreplaceable as the waitlist, so reset_analytics never clears it.
+CREATE TABLE IF NOT EXISTS enquiry (
+    id         INTEGER PRIMARY KEY,
+    created_at TEXT NOT NULL,
+    name       TEXT NOT NULL,
+    email      TEXT NOT NULL,
+    -- Who the lessons are for and at what level, in their words. Optional.
+    level      TEXT,
+    message    TEXT NOT NULL
+);
+
 -- Every time a question had to be written live because nothing was banked for
 -- that skill. Each row is a call to the model that the shelf was supposed to
 -- have made unnecessary, so a skill appearing here repeatedly is either new or
@@ -1104,6 +1116,26 @@ def join_waitlist(
     return True
 
 
+def add_enquiry(connection: sqlite3.Connection, *, name: str, email: str,
+                level: str | None, message: str) -> None:
+    """Save a tutoring enquiry. Saved before anyone is emailed, so a mail
+    failure never loses one."""
+    connection.execute(
+        "INSERT INTO enquiry (created_at, name, email, level, message)"
+        " VALUES (?, ?, ?, ?, ?)",
+        (_now(), name.strip(), email.strip(), (level or "").strip() or None,
+         message.strip()),
+    )
+    connection.commit()
+
+
+def enquiries(connection: sqlite3.Connection) -> list:
+    """Every tutoring enquiry, newest first."""
+    return connection.execute(
+        "SELECT name, email, level, message, created_at FROM enquiry ORDER BY id DESC"
+    ).fetchall()
+
+
 def waitlist_size(connection: sqlite3.Connection) -> int:
     return connection.execute("SELECT COUNT(*) AS n FROM waitlist").fetchone()["n"]
 
@@ -1156,6 +1188,7 @@ EVENTS = (
     "precise_opened",   # opened the accurate wording under a plain one
     "retake",           # ran the same question again
     "another_question", # started a different question
+    "enquiry_sent",     # sent a tutoring enquiry from /tutor
     # Written by the server rather than the page: whether the one question
     # put to them at the end of a lesson, unaided, went in.
     "check_passed",
