@@ -1189,6 +1189,9 @@ EVENTS = (
     "retake",           # ran the same question again
     "another_question", # started a different question
     "enquiry_sent",     # sent a tutoring enquiry from /tutor
+    "whatsapp",         # pressed "Message me on WhatsApp" on /tutor
+    "tutor_email",      # pressed Eric's email address on /tutor
+    "cta_work_with_me", # followed the front page's small link to /tutor
     # Written by the server rather than the page: whether the one question
     # put to them at the end of a lesson, unaided, went in.
     "check_passed",

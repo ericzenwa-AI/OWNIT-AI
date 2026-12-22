@@ -52,8 +52,10 @@ def test_the_page_is_served(client):
     assert "Eric Ezenwa" in response.text
 
 
-def test_the_photo_the_page_shows_is_served(client):
-    assert 'src="/eric.jpg"' in client.get("/tutor").text
+def test_the_photo_is_kept_off_the_page_but_ready(client):
+    """Eric asked for the photo to stay off for now; the file is kept so
+    putting it back is one line."""
+    assert "eric.jpg" not in client.get("/tutor").text
     photo = client.get("/eric.jpg")
     assert photo.status_code == 200
     assert photo.headers["content-type"] == "image/jpeg"
@@ -66,13 +68,37 @@ def test_ownit_is_always_called_beta():
     assert "beta" in visible.lower()
 
 
-def test_nothing_unconfirmed_is_on_the_page():
-    """Price and availability aren't given yet, and the page must not say where
-    Eric is based."""
+def test_the_confirmed_details_are_on_the_page():
     visible = read(PAGE).visible
-    assert "£" not in visible and "&pound;" not in PAGE.read_text(encoding="utf-8")
-    for place in ("Coventry-based", "based in", "near you", "in person"):
+    for fact in ("£25 per hour", "Monday to Saturday", "9am to 8pm UK time",
+                 "Not available on Sundays", "Further Maths",
+                 "AQA, OCR and Edexcel", "drericezenwa@gmail.com",
+                 "Message me on WhatsApp"):
+        assert fact in visible, fact
+
+
+def test_whatsapp_opens_the_chat_without_printing_the_number():
+    page = PAGE.read_text(encoding="utf-8")
+    assert 'href="https://wa.me/447552977038"' in page
+    visible = read(PAGE).visible
+    assert "7552977038" not in visible and "07552" not in visible
+
+
+def test_nothing_unconfirmed_is_on_the_page():
+    """No first-lesson offer or packages yet, and the page must not say where
+    Eric is based."""
+    visible = read(PAGE).visible.lower()
+    assert visible.count("£") == 1  # the hourly price, nothing else
+    for unconfirmed in ("first lesson", "free lesson", "trial", "package", "discount"):
+        assert unconfirmed not in visible, unconfirmed
+    for place in ("coventry-based", "based in", "near you", "in person"):
         assert place not in visible
+
+
+def test_the_front_page_links_to_tutor_quietly():
+    landing = (PAGE.parent / "landing.html").read_text(encoding="utf-8")
+    assert 'Looking for a tutor? <a href="/tutor" data-track="cta_work_with_me">Work with me</a>' in landing
+    assert landing.count('href="/tutor"') == 1  # one small link, not a banner
 
 
 def test_no_javascript_leaks_onto_the_page():
