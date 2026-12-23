@@ -72,3 +72,10 @@ def test_accent_is_only_for_the_main_action():
 def test_beta_is_still_said_wherever_ownit_is_described_on_tutor():
     assert TUTOR.count('class="beta">beta</span>') == 2
     assert "ownIT</a> is in beta" in TUTOR
+
+
+def test_the_three_reasons_lead_with_one_and_have_no_boxes():
+    rules = re.findall(r"\n  \.three[^{]*\{(.*?)\}", FRONT, re.S)
+    assert rules and not any("border" in rule for rule in rules)
+    assert re.search(r'class="reveal lead-reason">\s*<h3>Finds the first thing in the way</h3>', FRONT)
+    assert FRONT.count("lead-reason\">") == 1
