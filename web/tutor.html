@@ -123,6 +123,13 @@
           text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 999px;
           border: 1px solid var(--line); color: var(--muted); vertical-align: middle; }
 
+  .reviews { columns: 3 16rem; column-gap: 1rem; }
+  .review { break-inside: avoid; margin: 0 0 1rem; background: var(--card);
+            border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.3rem;
+            box-shadow: var(--lift); }
+  .review .stars { color: #e8a800; letter-spacing: 0.1em; font-size: 1rem; margin-bottom: 0.4rem; }
+  .review blockquote { margin: 0; color: var(--ink); }
+
   form { display: grid; gap: 0.9rem; max-width: 36rem; }
   label { display: grid; gap: 0.3rem; font-size: 0.95rem; font-weight: 500; }
   label small { color: var(--faint); font-weight: 400; }
@@ -248,6 +255,29 @@
       <h3>BSc (Hons) Computer Science</h3>
       <p class="muted" style="margin:0">2:1 &middot; Coventry University</p>
     </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>Reviews</h2>
+  <p class="muted" style="max-width:42rem">Reviews I&rsquo;ve received, quoted word for word.</p>
+  <div class="reviews">
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>It's been almost 2 months since Eric started tutoring my son (Year 8) and I am genuinely pleased with the progress made so far. Eric found a way to connect with him instantly and has used this method successfully to deliver lessons. The school report confirms improvement in English and other subjects due to better comprehension. Thanks Eric</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>I had a really good first lesson with my tutor. He was patient, friendly and explained everything clearly in a way that was easy for me to understand. I felt comfortable asking questions whenever I was unsure, and the session was really helpful. I'm looking forward to having more lessons with him!</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Have worked extensively with Eric - very professional and a skilled communicator.</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Very encouraging and adaptable tutor</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Eric is an amazing tutor that provides an excellent feedback</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>He is a Great teacher!</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Eric is is good tutor I recommend him , he patient and supportive.</blockquote></figure>
+    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>My son seems to like Eric. They got on well. Unfortunately we have not continued with the lessons due to some logistics problem.</blockquote></figure>
   </div>
 </section>
 

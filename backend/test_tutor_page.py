@@ -89,10 +89,38 @@ def test_whatsapp_opens_the_chat_without_printing_the_number():
     assert "7552977038" not in visible and "07552" not in visible
 
 
+# Copied from the review screenshots Eric sent, typos and all. Quoted word for
+# word, so a review must never be tidied up.
+REVIEWS = (
+    "It's been almost 2 months since Eric started tutoring my son (Year 8) and I am genuinely pleased with the progress made so far. Eric found a way to connect with him instantly and has used this method successfully to deliver lessons. The school report confirms improvement in English and other subjects due to better comprehension. Thanks Eric",
+    "I had a really good first lesson with my tutor. He was patient, friendly and explained everything clearly in a way that was easy for me to understand. I felt comfortable asking questions whenever I was unsure, and the session was really helpful. I'm looking forward to having more lessons with him!",
+    "Have worked extensively with Eric - very professional and a skilled communicator.",
+    "Very encouraging and adaptable tutor",
+    "Eric is an amazing tutor that provides an excellent feedback",
+    "He is a Great teacher!",
+    "Eric is is good tutor I recommend him , he patient and supportive.",
+    "My son seems to like Eric. They got on well. Unfortunately we have not continued with the lessons due to some logistics problem.",
+)
+
+
+def _squash(text):
+    return " ".join(text.split())
+
+
+def test_every_review_is_on_the_page_word_for_word():
+    visible = _squash(read(PAGE).visible)
+    for review in REVIEWS:
+        assert review in visible, review[:40]
+    assert PAGE.read_text(encoding="utf-8").count('class="review"') == len(REVIEWS)
+
+
 def test_nothing_unconfirmed_is_on_the_page():
     """No first-lesson offer or packages yet, and the page must not say where
-    Eric is based."""
-    visible = read(PAGE).visible.lower()
+    Eric is based. Reviews are the reviewers' own words, so they're left out."""
+    visible = _squash(read(PAGE).visible)
+    for review in REVIEWS:
+        visible = visible.replace(review, "")
+    visible = visible.lower()
     assert visible.count("£") == 1  # the hourly price, nothing else
     for unconfirmed in ("first lesson", "free lesson", "trial", "package", "discount"):
         assert unconfirmed not in visible, unconfirmed
