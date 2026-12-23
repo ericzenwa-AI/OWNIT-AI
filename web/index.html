@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400..600&display=swap">
 <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
       crossorigin="anonymous">
@@ -33,8 +33,9 @@
      The same two colour systems as the landing page, and the same rule
      about which is which.
 
-     One accent, spent only on things you can act on: the Start button,
-     an option under the cursor, a focus ring.
+     One accent, spent only on the main action of each screen (the Start
+     button, "Take me through it") and the focus ring. Everything else,
+     options under the cursor included, is neutral.
 
      Green and rust are not decoration here - they are the answer. Green
      is a skill that held, rust is where it broke. The accent never
@@ -42,49 +43,65 @@
      control.
      ------------------------------------------------------------------ */
   /* ------------------------------------------------------------------
-     The tutoring workspace: one dark surface, not a light page with a dark
-     mode bolted on.
+     The same tokens as the front page (web/landing.html), so pressing
+     "Try it" lands on the same site: light by default, following the
+     system into dark, Google Sans, the front page's soft shadow.
 
-     It is deliberately a single look rather than following the system. This
-     is the screen a student sits inside for ten minutes being taught, and a
-     room with the lights set once reads as a place; a page that is cream on
-     one phone and ink on another reads as a document. The two public pages
-     keep their own light design - they are something you read and leave.
-
-     Violet carries anything the student can act on. Blue carries the
-     machinery talking - stages, demonstrations, progress. Green and rust
-     still mean exactly what they mean everywhere else in this product: a
-     skill that held, and the place it broke. Those two are never spent on
-     decoration.
-
-     Contrast measured against the --bg below, not guessed: ink 17.1:1,
-     muted 8.9:1, faint 5.3:1, violet 5.4:1, and near-black on violet 7.0:1
-     for button text.
+     Held and broke are the two answer colours. On light they are darker
+     than on dark so they pass as text. Measured, not guessed (WCAG AA):
+       light: ink on bg 18.5:1, muted 8.0:1, faint 5.0:1 (4.7:1 on the
+              sunk panels), held 5.9:1, broke 5.6:1, white on accent 4.7:1
+       dark:  ink 17.6:1, muted 8.4:1, faint 5.3:1, held 9.7:1,
+              broke 8.7:1, near-black on accent 6.9:1
      ------------------------------------------------------------------ */
   :root {
-    --bg:      #0A0C14;
-    --card:    #121626;
-    --sunk:    #0E1220;
-    --ink:     #EDEFF8;
-    --muted:   #A7AECA;
-    --faint:   #7B83A4;
-    --line:    #222941;
-    --accent:  #8B7CFF;
-    --accent-2:#4EA8FF;
-    --on-accent: #0A0C14;
+    --bg:      #F8F8F8;
+    --card:    #FFFFFF;
+    --sunk:    #F0F0F2;
+    --ink:     #0B0B0D;
+    --muted:   #4A4D55;
+    --faint:   #686B73;
+    --line:    #E6E6EA;
+    --accent:  #0071E3;
+    --on-accent: #FFFFFF;
 
-    --held:    #5FD3A6;
-    --broke:   #FF8F6E;
+    --held:    #2F6B4F;
+    --broke:   #B23C1F;
 
-    /* On a dark ground a shadow does nothing; depth comes from the surface
-       lifting and from a one-pixel edge catching the light. */
-    --lift: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-            0 18px 40px -24px rgba(0, 0, 0, 0.8);
-    --glow: 0 0 0 1px rgba(139, 124, 255, 0.35),
-            0 10px 30px -12px rgba(139, 124, 255, 0.35);
+    --lift: 0 1px 2px rgba(11, 11, 13, 0.04), 0 10px 30px -10px rgba(11, 11, 13, 0.12);
 
-    --sans: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --sans: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "Google Sans Code", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:     #0B0B0D;
+      --card:   #151518;
+      --sunk:   #111113;
+      --ink:    #F2F2F4;
+      --muted:  #A6A9B1;
+      --faint:  #82858D;
+      --line:   #26262B;
+      --accent: #3D9BFF;
+      --on-accent: #0B0B0D;
+      --held:   #7FC4A8;
+      --broke:  #F0957C;
+      --lift: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:     #0B0B0D;
+    --card:   #151518;
+    --sunk:   #111113;
+    --ink:    #F2F2F4;
+    --muted:  #A6A9B1;
+    --faint:  #82858D;
+    --line:   #26262B;
+    --accent: #3D9BFF;
+    --on-accent: #0B0B0D;
+    --held:   #7FC4A8;
+    --broke:  #F0957C;
+    --lift: none;
   }
 
   * { box-sizing: border-box; }
@@ -96,25 +113,16 @@
     color: var(--ink);
     font-family: var(--sans);
     font-size: 1.0625rem;
-    line-height: 1.7;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 36rem; margin: 0 auto; }
 
   h1 {
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     margin: 0 0 0.4rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
-  h1::before {
-    content: "";
-    width: 0.6rem; height: 0.6rem;
-    border-radius: 3px;
-    background: var(--accent);
   }
   .sub { color: var(--muted); font-size: 1rem; margin: 0 0 2.5rem; }
 
@@ -138,7 +146,7 @@
     font-size: 1rem;
     line-height: 1.6;
     color: var(--ink);
-    background: var(--bg);
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: 12px;
   }
@@ -152,7 +160,7 @@
     font-family: var(--sans);
     font-size: 0.92rem;
     color: var(--muted);
-    background: var(--bg);
+    background: var(--card);
     border: 1px dashed var(--line);
     border-radius: 12px;
     padding: 0.85rem 1rem;
@@ -163,15 +171,15 @@
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--ink);
-    background: var(--card);
+    background: var(--sunk);
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 999px;
     padding: 0.5rem 0.9rem;
     margin-right: 0.9rem;
     cursor: pointer;
   }
-  input[type=file]:hover { border-color: var(--accent); }
-  input[type=file]::file-selector-button:hover { border-color: var(--accent); }
+  input[type=file]:hover { border-color: var(--faint); }
+  input[type=file]::file-selector-button:hover { border-color: var(--faint); }
 
   /* ---- things you press ---- */
 
@@ -181,14 +189,14 @@
     font-weight: 600;
     letter-spacing: -0.01em;
     padding: 0.9rem 1.5rem;
-    border-radius: 12px;
+    border-radius: 999px;
     border: 1px solid var(--accent);
     background: var(--accent);
     color: var(--on-accent);
     cursor: pointer;
-    transition: filter 0.15s ease, transform 0.15s ease;
+    transition: transform 0.15s ease;
   }
-  button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+  button:hover:not(:disabled) { transform: translateY(-1px); }
   button:active:not(:disabled) { transform: translateY(0); }
   button:disabled { opacity: 0.5; cursor: default; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -208,23 +216,19 @@
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   button.option:hover:not(:disabled) {
-    border-color: var(--accent);
+    border-color: var(--faint);
     background: var(--sunk);
     transform: none;
     filter: none;
   }
-  button.option:focus-visible {
-    outline: none;
-    box-shadow: var(--glow);
-    border-color: var(--accent);
-  }
+  button.option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* While an answer is in flight: the one pressed stays lit, the rest go
      quiet. Without it a tap looks like nothing happened on a slow phone. */
   button.option:disabled { opacity: 0.4; }
   button.option.chosen:disabled {
     opacity: 1;
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, var(--card));
+    border-color: var(--ink);
+    background: var(--sunk);
   }
   button.option .letter {
     display: inline-grid;
@@ -241,8 +245,8 @@
     vertical-align: middle;
   }
   button.option:hover:not(:disabled) .letter {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--faint);
+    color: var(--ink);
   }
 
   /* ---- the blocks ---- */
@@ -281,12 +285,11 @@
     z-index: 5;
     margin: 0 0 1.25rem;
     padding: 0.9rem 1.1rem;
-    background: color-mix(in srgb, var(--sunk) 86%, transparent);
-    backdrop-filter: blur(10px);
+    background: var(--sunk);
     border: 1px solid var(--line);
     border-radius: 14px;
   }
-  .asked-card .skill { margin-bottom: 0.35rem; color: var(--accent-2); }
+  .asked-card .skill { margin-bottom: 0.35rem; }
   .asked-card .asked-text {
     font-size: 0.98rem;
     line-height: 1.5;
@@ -306,31 +309,35 @@
   .because b { color: var(--held); font-weight: 600; }
   .because i { color: var(--broke); font-style: normal; font-weight: 600; }
 
-  /* Something is happening. */
-  .waiting { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+  /* Something is happening: the sentence says what, and a small grey ring
+     turns slowly beside it, the way a browser's own loading mark does.
+     No colour and no pulsing. With reduced motion it stands still and the
+     sentence does the work alone. */
+  .waiting { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--muted); }
   .waiting::before {
     content: "";
-    width: 0.6rem; height: 0.6rem;
+    flex: none;
+    width: 0.85rem; height: 0.85rem;
     border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 1s ease-in-out infinite;
+    border: 2px solid var(--line);
+    border-top-color: var(--muted);
+    animation: turn 1.4s linear infinite;
   }
-  @keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+  @keyframes turn { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) {
-    .waiting::before { animation: none; opacity: 0.8; }
+    .waiting::before { animation: none; }
   }
 
-  /* Small, spaced and quiet: a card says what it is before it says
-     anything else. The same treatment as the landing page's eyebrows. */
+  /* A card says what it is before anything else, as a plain heading in
+     sentence case: the words it was always written in, at a size you can
+     read, rather than small spaced-out capitals. */
   .skill, .label {
-    font-size: 0.72rem;
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin: 0 0 0.9rem;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 0.6rem;
   }
-  .label { color: var(--accent); }
 
   .question {
     font-size: 1.15rem;
@@ -374,7 +381,7 @@
     border: none;
     padding: 0;
     font: inherit;
-    color: var(--accent);
+    color: var(--ink);
     cursor: pointer;
     text-align: left;
     border-bottom: 1px solid currentColor;
@@ -454,11 +461,9 @@
   }
   .like-tag {
     display: block;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
   }
 
   /* The accurate sentence, for whoever wants it. Closed by default and styled
@@ -520,7 +525,7 @@
     opacity: 0.55;
     transition: opacity 0.25s ease, border-color 0.25s ease;
   }
-  .demo-step.now { opacity: 1; border-left-color: var(--accent); }
+  .demo-step.now { opacity: 1; border-left-color: var(--ink); }
   .demo-line { font-family: var(--mono); font-size: 1.05rem; }
   .demo-note { margin: 0.3rem 0 0; font-size: 0.92rem; color: var(--muted); }
   /* What is new on this line, said in maths rather than described. */
@@ -563,11 +568,11 @@
     padding-top: 1.4rem;
     border-top: 1px solid var(--line);
   }
-  .ask-for.optional .label { color: var(--faint); }
+  .ask-for.optional .label { color: var(--muted); }
   /* The box we are waiting on, after somebody has filled in the other one. */
   textarea.wants {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.18);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
   }
 
   .chain { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; }
@@ -595,7 +600,7 @@
     text-decoration: underline; padding: 0;
     font-size: 0.9rem; font-weight: 400;
   }
-  .quiet-link:hover { transform: none; filter: none; color: var(--accent); }
+  .quiet-link:hover { transform: none; filter: none; color: var(--ink); }
 
   .error { color: var(--broke); }
 
@@ -605,7 +610,7 @@
   .card.parts .note { margin: 0; }
   button.quiet-link.part {
     font-weight: 600;
-    color: var(--accent);
+    color: var(--ink);
     text-decoration: none;
     border-bottom: 1px solid currentColor;
     margin: 0 0.15rem;
@@ -621,7 +626,7 @@
     padding: 1rem 1.1rem;
     margin: 0.6rem 0;
   }
-  .choices .letter { font-weight: 700; color: var(--accent); }
+  .choices .letter { font-weight: 700; color: var(--ink); }
   /* A part we cannot reach is shown rather than hidden - knowing it was read
      and cannot be helped with is worth more than it quietly missing. */
   .option.dead {
@@ -644,11 +649,12 @@
     color: var(--ink);
     border: 1px solid var(--line);
     font-size: 0.95rem;
+    min-height: 44px;
     padding: 0.6rem 1.1rem;
     margin-right: 0.5rem;
   }
   button.plain:hover:not(:disabled) {
-    border-color: var(--accent);
+    border-color: var(--faint);
     filter: none;
     transform: none;
   }
@@ -680,9 +686,10 @@
     top: 0.75rem;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--on-accent);
-    background: var(--accent);
-    border-radius: 7px;
+    color: var(--ink);
+    background: var(--sunk);
+    border: 1px solid var(--line);
+    border-radius: 50%;
     width: 1.9rem; height: 1.9rem;
     display: grid; place-items: center;
   }
@@ -710,13 +717,13 @@
   .unsure::before { content: "?\00a0\00a0"; color: var(--faint); }
   /* Wrong, then right with different numbers. Neither secure nor a gap,
      so neither the tick nor the cross. */
-  .slip::before { content: "~\00a0\00a0"; color: var(--accent-2); }
+  .slip::before { content: "~\00a0\00a0"; color: var(--muted); }
   .found { margin: 0; padding: 0; list-style: none; }
   .found li { margin: 0.45rem 0; }
   .found .kind { color: var(--muted); font-size: 0.9rem; display: block; }
 
-  /* Sits a touch up on Outfit, which has a taller x-height than the serif
-     this used to be set in. For the notation only. */
+  /* Sits a touch up on Google Sans, which has a taller x-height than the
+     serif this used to be set in. For the notation only. */
   .katex { font-size: 1.05em; }
   /* A long quotient must not push the card sideways on a phone. Only
      sideways, though: allowing one direction quietly allows the other, and
@@ -1797,7 +1804,7 @@ function report() {
            asks fresh questions, so if ${named ? escape(named.skill) : 'this'}
            holds by then, it carries on past it and looks for whatever is behind
            it.`}</p>
-      <p><button onclick="retake()">Try this question again</button></p>
+      <p><button class="plain" onclick="retake()">Try this question again</button></p>
     </div>` : ''}
 
     <details class="card">
@@ -1964,13 +1971,13 @@ function verdictCard() {
     <label for="verdict-note">Anything worth knowing (optional)</label>
     <textarea id="verdict-note" placeholder="Right skill, but they got there by guessing."></textarea>
     <p>
-      <button id="was-right">Yes, that was the gap</button>
-      <button id="was-wrong">No</button>
+      <button class="plain" id="was-right">Yes, that was the gap</button>
+      <button class="plain" id="was-wrong">No</button>
     </p>
     <div id="correction" hidden>
       <label for="real-gap">What was it really?</label>
       <input type="text" id="real-gap" placeholder="Expanding brackets">
-      <p><button id="send-verdict">Save</button></p>
+      <p><button class="plain" id="send-verdict">Save</button></p>
     </div>
     <p id="verdict-msg" class="note"></p>
   </div>`;

@@ -40,7 +40,7 @@
     --sunk:    #F0F0F2;
     --ink:     #0B0B0D;
     --muted:   #4A4D55;
-    --faint:   #6B6E76;
+    --faint:   #686B73;
     --line:    #E6E6EA;
     /* Apple's link blue rather than the brighter system blue: white on
        #0A84FF is 3.6:1, which fails for button text; this is 4.6:1. */
@@ -114,7 +114,7 @@
   .shell { max-width: var(--shell); margin-inline: auto; }
   .prose { max-width: var(--prose); }
   p { margin: 0 0 1rem; }
-  a { color: var(--accent); }
+  a { color: var(--ink); }
   em { font-style: normal; color: var(--ink); font-weight: 600; }
 
   /* ---- Navigation ------------------------------------------------------- */
@@ -126,7 +126,6 @@
     padding-block: 1.1rem;
   }
   .wordmark { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em; }
-  .wordmark span { color: var(--accent); }
   nav .links { display: flex; align-items: center; gap: 1.3rem; }
   nav .links a.quiet { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
   nav .links a.quiet:hover { color: var(--ink); }
@@ -156,16 +155,7 @@
 
   /* ---- Hero -------------------------------------------------------------- */
   .hero { text-align: center; padding-block: clamp(3rem, 9vw, 6.5rem) 2.5rem; }
-  .pill {
-    display: inline-block;
-    padding: 0.3rem 0.85rem;
-    margin-bottom: 1.6rem;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
+  .hero .terms { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.4rem; }
   h1 {
     font-size: clamp(38px, 7.4vw, 72px);
     line-height: 1.04;
@@ -238,12 +228,12 @@
   }
   .window .pane { padding: 1.4rem 1.5rem; }
   .window .pane + .pane { border-left: 1px solid var(--win-line); }
+  /* Plain sentence-case headings, the same as the app now uses. */
   .pane .label {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--win-muted);
-    margin-bottom: 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--win-ink);
+    margin-bottom: 0.8rem;
   }
   .row {
     display: flex;
@@ -290,10 +280,8 @@
   }
   .finding .like b {
     display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--win-ink);
     margin-bottom: 0.2rem;
   }
   .caption {
@@ -314,12 +302,6 @@
     margin: 0 0 1.3rem;
     max-width: 18ch;
     text-wrap: balance;
-  }
-  .eyebrow {
-    color: var(--accent);
-    font-size: 0.92rem;
-    font-weight: 500;
-    margin-bottom: 0.8rem;
   }
   section .intro { font-size: 1.12rem; color: var(--muted); max-width: 38rem; }
 
@@ -351,19 +333,23 @@
     align-items: start;
     margin-top: 2rem;
   }
+  /* The examiner's words, set large with the opening quote mark hung in the
+     margin so the text itself lines up with the paragraph beside it. No
+     box, no border: the size and the quote marks say it is a quotation. */
   blockquote {
     margin: 0;
-    padding: 1.6rem 1.7rem;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: var(--lift);
-    font-size: 1.12rem;
-    line-height: 1.55;
+    padding-left: 0.45em;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    text-wrap: pretty;
   }
+  blockquote .open { margin-left: -0.45em; }
   blockquote cite {
     display: block;
-    margin-top: 1rem;
+    margin-top: 1.1rem;
+    letter-spacing: 0;
     color: var(--faint);
     font-style: normal;
     font-size: 0.88rem;
@@ -396,7 +382,7 @@
     height: 2rem;
     border-radius: 50%;
     background: var(--sunk);
-    color: var(--accent);
+    color: var(--ink);
     font-weight: 600;
     font-size: 0.95rem;
     margin-bottom: 1rem;
@@ -487,8 +473,8 @@
     top: 0.95rem;
     width: 0.55rem;
     height: 0.3rem;
-    border-left: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
+    border-left: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
     transform: rotate(-45deg);
   }
   .plan .button { align-self: flex-start; }
@@ -607,7 +593,7 @@
 <main>
 
 <header class="hero">
-  <span class="pill">Free &middot; No sign-up &middot; GCSE and A-level maths</span>
+  <p class="terms">It&rsquo;s free for GCSE and A-level maths, and there&rsquo;s nothing to sign up for.</p>
   <h1>Your student isn&rsquo;t bad at maths. <span class="second">Something
   underneath is missing.</span></h1>
   <p class="lead">Send the question they&rsquo;re stuck on. ownIT asks a few short
@@ -652,13 +638,14 @@
       <p class="label">We found something</p>
       <p class="said">You got limits and algebraic fractions right.</p>
       <p class="gap">Expanding brackets</p>
-      <!-- Verbatim from data/explanations.json, so the window shows what a
-           student is actually shown. If that entry changes, change this. -->
+      <!-- From data/explanations.json, so the window shows what a student is
+           actually shown. The long dashes are full stops here, by Eric's
+           choice for this page. If that entry changes, change this. -->
       <p>Every single thing in the first bracket has to meet every single thing
-      in the second bracket &mdash; four little multiplications in total, then
+      in the second bracket. Four little multiplications in total, then
       tidy up.</p>
       <p class="like"><b>Think of it like this</b>It is like every person on one
-      team shaking hands with every person on the other team &mdash; nobody gets
+      team shaking hands with every person on the other team. Nobody gets
       left out.</p>
     </div>
   </div>
@@ -668,12 +655,12 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 
 <section>
   <div class="prose">
-    <p class="eyebrow">Why more past papers isn&rsquo;t working</p>
     <h2>The question is almost never where the problem is</h2>
-    <p class="intro">Every question sits on top of other things. When a student
+    <p class="intro">That&rsquo;s why more past papers isn&rsquo;t working.
+    Every question sits on top of other things. When a student
     gets one wrong, the mark scheme blames that topic, so that&rsquo;s what they
     revise. If the real problem is two years further down, revising changes
-    nothing &mdash; and they decide they&rsquo;re just bad at maths.</p>
+    nothing, and they decide they&rsquo;re just bad at maths.</p>
   </div>
   <div class="three">
     <div class="reveal">
@@ -695,8 +682,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 </section>
 
 <section>
-  <p class="eyebrow">A real example</p>
-  <h2>What examiners actually saw</h2>
+  <h2>A real example: what examiners actually saw</h2>
   <div class="split">
     <div class="prose">
       <p>June 2024, AQA Paper 1, question 10: prove from first principles that
@@ -704,15 +690,15 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
       <span class="maths">3x&sup2;</span>.</p>
       <p>Every student in that report lost the marks on a <em>differentiation</em>
       question. Not one of them had a differentiation problem. They couldn&rsquo;t
-      expand a bracket &mdash; something they were taught at fourteen.</p>
+      expand a bracket, something they were taught at fourteen.</p>
       <p>The window at the top of this page is ownIT finding exactly that, in
-      four questions. The examiners&rsquo; other complaint &mdash; using
-      <span class="maths">h&nbsp;=&nbsp;0</span> instead of the limit &mdash; it
+      four questions. The examiners&rsquo; other complaint, using
+      <span class="maths">h&nbsp;=&nbsp;0</span> instead of the limit, it
       finds in two, because that&rsquo;s a different break in a different
       place.</p>
     </div>
     <blockquote class="reveal">
-      &ldquo;Quite a few students expanded (x&nbsp;+&nbsp;h)&sup3; as
+      <span class="open">&ldquo;</span>Quite a few students expanded (x&nbsp;+&nbsp;h)&sup3; as
       (x&sup2;&nbsp;+&nbsp;xh)&nbsp;+&nbsp;(xh)&hellip; because students did not
       collect like terms.&rdquo;
       <cite>AQA examiner report, 7357/1, June 2024</cite>
@@ -721,18 +707,18 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 </section>
 
 <section id="how">
-  <p class="eyebrow">What your student sees</p>
   <h2>How it works</h2>
+  <p class="intro">This is what your student sees.</p>
   <ol class="steps">
     <li class="reveal">
       <h3>Send the question you&rsquo;re stuck on</h3>
-      <p>A photo of the page is best &mdash; typing maths out loses the powers
+      <p>A photo of the page is best. Typing maths out loses the powers
       and the fractions.</p>
     </li>
     <li class="reveal">
       <h3>Answer a few short questions</h3>
       <p>Usually a handful. Multiple choice, and &ldquo;I don&rsquo;t know&rdquo;
-      is always an option &mdash; more useful than a guess, and never marked
+      is always an option, more useful than a guess, and never marked
       against you.</p>
     </li>
     <li class="reveal">
@@ -743,7 +729,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
     <li class="reveal">
       <h3>Come back and run it again</h3>
       <p>Same question, fresh questions. If the gap has closed it goes straight
-      past it and finds whatever is behind it &mdash; the only way to know the
+      past it and finds whatever is behind it. That&rsquo;s the only way to know the
       work landed.</p>
     </li>
   </ol>
@@ -751,11 +737,10 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 
 <section>
   <div class="prose">
-    <p class="eyebrow">The obvious question</p>
     <h2>Couldn&rsquo;t you just ask a chatbot?</h2>
     <p class="intro">You&rsquo;ll get something that looks a lot like this. The
     difference is what happens to the answers. When a model writes a question,
-    it also decides which option is right &mdash; and nothing checks it.</p>
+    it also decides which option is right, and nothing checks it.</p>
   </div>
   <div class="stat">
     <div class="reveal"><b>55 of 531</b><span>of the first questions written had
@@ -778,7 +763,6 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 </section>
 
 <section>
-  <p class="eyebrow">Who it&rsquo;s for</p>
   <h2>Simple: it&rsquo;s free</h2>
   <div class="plans">
     <div class="plan reveal">
@@ -799,7 +783,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
       <ul>
         <li>Everything a student gets</li>
         <li>The whole route it walked, and what held on the way</li>
-        <li>Say whether the diagnosis was right &mdash; it corrects the map</li>
+        <li>Say whether the diagnosis was right, and it corrects the map</li>
       </ul>
       <a class="button secondary" href="/start?tutor=1" data-track="cta_tutor">Try it as a tutor</a>
     </div>
@@ -807,12 +791,11 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 </section>
 
 <section>
-  <p class="eyebrow">Common questions</p>
-  <h2>Before you try it</h2>
+  <h2>Common questions before you try it</h2>
   <div class="faq">
     <details>
       <summary>What does it cover?</summary>
-      <p>A-level Pure &mdash; differentiation, integration, logs, sequences,
+      <p>A-level Pure, which is differentiation, integration, logs, sequences,
       quadratics, functions, indices and surds, binomial expansion, coordinate
       geometry and polynomials. And the GCSE underneath it: linear equations,
       simultaneous equations, inequalities, standard form, expanding and
@@ -829,7 +812,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
     <details>
       <summary>Will it feel like a test?</summary>
       <p>Nothing is marked or scored, and there&rsquo;s no count of how many are
-      left, because there isn&rsquo;t a fixed number &mdash; it stops as soon as
+      left, because there isn&rsquo;t a fixed number. It stops as soon as
       it knows. &ldquo;I don&rsquo;t know&rdquo; is always allowed.</p>
     </details>
     <details>
@@ -839,7 +822,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
     </details>
     <details>
       <summary>What if it gets it wrong?</summary>
-      <p>Tell me &mdash; there&rsquo;s a form just below. The map of what rests on
+      <p>Tell me. There&rsquo;s a form just below. The map of what rests on
       what is one tutor&rsquo;s theory, and someone saying &ldquo;no, it was
       this instead&rdquo; is the only evidence from outside my own reasoning.</p>
     </details>
@@ -847,7 +830,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
       <summary>Who made it?</summary>
       <p><strong>Eric Ezenwa</strong>, a maths and physics tutor, because the
       question a student is stuck on is
-      almost never where the problem is &mdash; and finding it by hand takes a
+      almost never where the problem is, and finding it by hand takes a
       whole lesson.</p>
     </details>
   </div>
@@ -855,9 +838,8 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
 
 <section id="say">
   <div class="prose">
-    <p class="eyebrow">The part I actually need</p>
     <h2>Tell me where it&rsquo;s wrong</h2>
-    <p class="intro">A wrong diagnosis, a topic you teach that isn&rsquo;t
+    <p class="intro">This is the part I actually need. A wrong diagnosis, a topic you teach that isn&rsquo;t
     covered, a question that wouldn&rsquo;t place, or something that just reads
     badly. It goes straight to a page I read.</p>
   </div>
@@ -873,7 +855,7 @@ is the one AQA&rsquo;s examiners reported on that question in June 2024.</p>
     <label for="contact">Your email, if you want an answer (optional)</label>
     <input type="email" id="contact" placeholder="you@example.com">
 
-    <button type="submit" id="send" class="button primary">Send</button>
+    <button type="submit" id="send" class="button secondary">Send</button>
     <p class="said" id="comment-said" role="status" aria-live="polite"></p>
   </form>
 </section>
