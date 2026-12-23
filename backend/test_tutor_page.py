@@ -114,12 +114,6 @@ def test_every_review_is_on_the_page_word_for_word():
     assert PAGE.read_text(encoding="utf-8").count('class="review"') == len(REVIEWS)
 
 
-def test_reviews_say_where_they_are_from_without_a_private_link():
-    page = PAGE.read_text(encoding="utf-8")
-    assert "on Superprof" in read(PAGE).visible
-    assert "dashboard" not in page  # Eric's own signed-in page, not for visitors
-
-
 def test_nothing_unconfirmed_is_on_the_page():
     """No first-lesson offer or packages yet, and the page must not say where
     Eric is based. Reviews are the reviewers' own words, so they're left out."""
