@@ -19,7 +19,8 @@ def test_start_uses_the_front_pages_colours_and_font():
     front, start = _tokens(FRONT), _tokens(START)
     for name in ("bg", "card", "sunk", "ink", "muted", "faint", "line", "accent"):
         assert start[name] == front[name], name
-    assert "Google+Sans" in START and "Outfit" not in START
+    assert "font-family: 'Google Sans';" in START and "Outfit" not in START
+    assert "/fonts/google-sans-latin.woff2" in START
     for gone in ("--accent-2", "--glow", "#8B7CFF", "backdrop-filter"):
         assert gone not in START, gone
 

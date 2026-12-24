@@ -2122,9 +2122,29 @@ def tutoring(request: Request):
 
 SITE = "https://ownitmaths.com"
 
+# Short explanations, one file each in web/learn. A new page is a new file:
+# the route and the sitemap both find it.
+LEARN = WEB / "learn"
+LEARN_NAME = re.compile(r"^[a-z0-9-]+$")
+
+
+def learn_pages() -> tuple:
+    return tuple(f"/learn/{path.stem}" for path in sorted(LEARN.glob("*.html"))
+                 if LEARN_NAME.match(path.stem))
+
+
 # The pages anyone may land on from a search. Admin pages and the API are not
 # here, and never should be.
-PUBLIC_PAGES = ("/", "/start", "/student", "/tutor")
+PUBLIC_PAGES = ("/", "/start", "/student", "/tutor") + learn_pages()
+
+
+@app.get("/learn/{name}")
+def learn(name: str, request: Request):
+    """One explanation, for someone who searched for exactly that question."""
+    path = LEARN / f"{name}.html"
+    if not LEARN_NAME.match(name) or not path.is_file():
+        raise HTTPException(404, "No such page.")
+    return _page(path, request)
 
 
 @app.middleware("http")
@@ -2210,6 +2230,26 @@ def icon(request: Request):
     if not path.exists():
         raise HTTPException(404, "No icon has been built.")
     return FileResponse(path, media_type=kind, headers=ICON_CACHE)
+
+
+# The fonts, stored here rather than fetched from Google. Only files in
+# web/fonts with these exact shapes of name are served, so a path like
+# /fonts/../.env never reaches the disk.
+FONTS = WEB / "fonts"
+FONT_NAME = re.compile(r"^[a-z-]+\.woff2$|^OFL-[A-Za-z]+\.txt$")
+# A month. The names never change for a different font, and a returning
+# visitor should not fetch them again.
+FONT_CACHE = {"Cache-Control": "public, max-age=2592000"}
+
+
+@app.get("/fonts/{name}", include_in_schema=False)
+def font(name: str):
+    """One font file, or the licence that goes with it."""
+    path = FONTS / name
+    if not FONT_NAME.match(name) or not path.is_file():
+        raise HTTPException(404, "No such font.")
+    kind = "font/woff2" if name.endswith(".woff2") else "text/plain; charset=utf-8"
+    return FileResponse(path, media_type=kind, headers=FONT_CACHE)
 
 
 @app.get("/eric.jpg", include_in_schema=False)

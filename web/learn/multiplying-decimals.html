@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is 0.3 &times; 0.2 = 0.06 and not 0.6?</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://ownitmaths.com/learn/multiplying-decimals">
+<meta name="description" content="0.3 &times; 0.2 = 0.06. A common wrong answer is 0.6. You do 3 &times; 2 = 6, then keep one decimal place, because the question looks like it has one.">
+
+<!-- How the link looks when it is shared: WhatsApp, Facebook, LinkedIn, X. -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ownIT">
+<meta property="og:url" content="https://ownitmaths.com/learn/multiplying-decimals">
+<meta property="og:title" content="Why is 0.3 &times; 0.2 = 0.06 and not 0.6?">
+<meta property="og:description" content="0.3 &times; 0.2 = 0.06. A common wrong answer is 0.6. You do 3 &times; 2 = 6, then keep one decimal place, because the question looks like it has one.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why is 0.3 &times; 0.2 = 0.06 and not 0.6?">
+<meta name="twitter:description" content="0.3 &times; 0.2 = 0.06. A common wrong answer is 0.6. You do 3 &times; 2 = 6, then keep one decimal place, because the question looks like it has one.">
+
+<!-- The fonts are stored on this site rather than fetched from Google, so
+
+     the first visit does not wait on a second server. All are under the
+
+     SIL Open Font License 1.1; the licences are in /fonts/. -->
+
+<link rel="preload" href="/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+
+  @font-face {
+
+    font-family: 'Google Sans';
+
+    font-style: normal;
+
+    font-weight: 400 700;
+
+    font-display: swap;
+
+    src: url(/fonts/google-sans-latin.woff2) format('woff2');
+
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+  }
+
+  @font-face {
+
+    font-family: 'Google Sans';
+
+    font-style: normal;
+
+    font-weight: 400 700;
+
+    font-display: swap;
+
+    src: url(/fonts/google-sans-latin-ext.woff2) format('woff2');
+
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+
+  }
+
+  @font-face {
+
+    font-family: 'Google Sans';
+
+    font-style: normal;
+
+    font-weight: 400 700;
+
+    font-display: swap;
+
+    src: url(/fonts/google-sans-symbols.woff2) format('woff2');
+
+    unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+
+  }
+
+</style>
+
+<style>
+  /* One short explanation, read on a phone. Same colours and type as the
+     rest of the site. Text written by Eric; nothing added but the label on
+     the answer button. */
+  :root {
+    --bg:      #F8F8F8;
+    --card:    #FFFFFF;
+    --sunk:    #F0F0F2;
+    --ink:     #0B0B0D;
+    --muted:   #4A4D55;
+    --faint:   #686B73;
+    --line:    #E6E6EA;
+    --accent:  #0071E3;
+    --sans: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0B0D; --card: #151518; --sunk: #111113; --ink: #F2F2F4;
+      --muted: #A6A9B1; --faint: #82858D; --line: #26262B; --accent: #3D9BFF;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0B0D; --card: #151518; --sunk: #111113; --ink: #F2F2F4;
+    --muted: #A6A9B1; --faint: #82858D; --line: #26262B; --accent: #3D9BFF;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 18px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; padding-inline: 20px;
+  }
+  .shell { max-width: 40rem; margin-inline: auto; }
+  nav { padding-block: 1.1rem; }
+  .wordmark { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em;
+              color: var(--ink); text-decoration: none; }
+  a { color: var(--ink); text-underline-offset: 0.18em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* A sum never breaks across two lines. */
+  .sum { white-space: nowrap; }
+
+  h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.08; letter-spacing: -0.035em;
+        font-weight: 500; margin: 2rem 0 1.5rem; text-wrap: balance; }
+  /* The answer, first and largest after the question: it is what someone
+     searching for this came for. */
+  .answer { font-size: clamp(1.6rem, 5vw, 2.1rem); font-weight: 500;
+             letter-spacing: -0.02em; margin: 0 0 1.2rem; }
+  h2 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em;
+        margin: 2.4rem 0 0.5rem; text-wrap: balance; }
+  p { margin: 0 0 0.8rem; text-wrap: pretty; }
+  .wrong { color: var(--muted); }
+
+  details { margin-top: 0.4rem; }
+  summary {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line);
+    font-weight: 500; font-size: 1rem; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { border-color: var(--faint); }
+  details[open] summary { display: none; }
+  .revealed { font-size: 1.6rem; font-weight: 500; margin: 0.2rem 0 0; }
+
+  footer { margin-top: 3.5rem; padding-block: 1.5rem 3rem; color: var(--muted);
+           font-size: 0.95rem; }
+  footer p { margin: 0 0 0.4rem; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav><a class="wordmark" href="/">ownIT</a></nav>
+
+<main>
+<article>
+  <h1>Why is <span class="sum">0.3 &times; 0.2 = 0.06</span> and not 0.6?</h1>
+
+  <p class="answer"><span class="sum">0.3 &times; 0.2 = 0.06</span>.</p>
+
+  <p>A common wrong answer is 0.6. You do <span class="sum">3 &times; 2 = 6</span>, then keep one
+  decimal place, because the question looks like it has one.</p>
+
+  <h2>Why it&rsquo;s 0.06</h2>
+  <p>0.3 is 3 tenths. 0.2 is 2 tenths. A tenth of a tenth is a hundredth. So
+  <span class="sum">3 tenths &times; 2 tenths</span> is 6 hundredths, which is 0.06.</p>
+
+  <h2>The quick way</h2>
+  <p>Do <span class="sum">3 &times; 2 = 6</span>. Count the decimal places in the question: 0.3 has
+  one and 0.2 has one, so two in total. Your answer needs two as well: 0.06.</p>
+
+  <h2>A quick check</h2>
+  <p>0.2 is less than 1, so the answer must be smaller than 0.3. 0.6 is bigger,
+  so it can&rsquo;t be right.</p>
+
+  <h2>Other wrong answers</h2>
+  <p class="wrong">0.5 means you added instead of multiplying.</p>
+  <p class="wrong">6 means you ignored the decimal points.</p>
+
+  <h2>Try one: <span class="sum">0.4 &times; 0.03</span></h2>
+  <details id="try">
+    <summary>Show the answer</summary>
+    <p class="revealed">0.012</p>
+  </details>
+</article>
+</main>
+
+<footer>
+  <p>Still stuck? <a href="/start" data-track="cta_start">Try ownIT, free and in beta</a></p>
+  <p>Looking for a tutor? <a href="/tutor" data-track="cta_work_with_me">Work with me</a></p>
+</footer>
+
+</div>
+
+<script>
+// ---- Counting what gets pressed (same tracker as the other pages) ---------
+function track(name, detail) {
+  try {
+    const body = JSON.stringify({
+      name: name, page: location.pathname, detail: detail || null});
+    if (navigator.sendBeacon) {
+      const sent = navigator.sendBeacon(
+        '/api/event', new Blob([body], {type: 'application/json'}));
+      if (sent) return;
+    }
+    fetch('/api/event', {
+      method: 'POST', keepalive: true,
+      headers: {'Content-Type': 'application/json'}, body: body});
+  } catch (error) { /* counting is never worth an error */ }
+}
+
+document.addEventListener('click', event => {
+  const pressed = event.target.closest('[data-track]');
+  if (pressed) track(pressed.dataset.track, (pressed.textContent || '').trim().slice(0, 60));
+});
+
+// Whether people try the question before looking is worth knowing.
+document.getElementById('try').addEventListener('toggle', event => {
+  if (event.target.open) track('answer_shown', 'multiplying-decimals');
+}, {once: true});
+</script>
+</body>
+</html>

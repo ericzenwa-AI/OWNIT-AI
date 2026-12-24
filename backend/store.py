@@ -1192,6 +1192,7 @@ EVENTS = (
     "whatsapp",         # pressed "Message me on WhatsApp" on /tutor
     "tutor_email",      # pressed Eric's email address on /tutor
     "cta_work_with_me", # followed the front page's small link to /tutor
+    "answer_shown",     # opened the answer on a /learn page
     # Written by the server rather than the page: whether the one question
     # put to them at the end of a lesson, unaided, went in.
     "check_passed",
