@@ -2118,6 +2118,53 @@ def tutoring(request: Request):
     return _page(TUTOR_PAGE, request)
 
 
+# ---- What search engines are told -------------------------------------------
+
+SITE = "https://ownitmaths.com"
+
+# The pages anyone may land on from a search. Admin pages and the API are not
+# here, and never should be.
+PUBLIC_PAGES = ("/", "/start", "/student", "/tutor")
+
+
+@app.middleware("http")
+async def keep_private_pages_out_of_search(request: Request, call_next):
+    """Tell search engines not to index the admin pages or the API.
+
+    A header rather than a robots.txt block: a crawler that is blocked never
+    fetches the page, so it never sees the "noindex" and can still list the
+    bare address if something links to it.
+    """
+    response = await call_next(request)
+    if request.url.path.startswith(("/admin", "/api")):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots() -> Response:
+    """Crawl everything public, skip the API, and here is the sitemap."""
+    body = ("User-agent: *\n"
+            "Allow: /\n"
+            "Disallow: /api/\n"
+            f"Sitemap: {SITE}/sitemap.xml\n")
+    return Response(body, media_type="text/plain", headers=ICON_CACHE)
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap() -> Response:
+    """The public pages, and only those.
+
+    No last-modified dates: the honest one would be the deploy date, which
+    says nothing about whether the page changed.
+    """
+    urls = "".join(f"  <url><loc>{SITE}{path}</loc></url>\n" for path in PUBLIC_PAGES)
+    body = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}</urlset>\n")
+    return Response(body, media_type="application/xml", headers=ICON_CACHE)
+
+
 @app.get("/")
 def front(request: Request, s: str | None = None):
     """The front door.
