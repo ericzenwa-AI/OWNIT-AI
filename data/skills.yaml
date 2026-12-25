@@ -1336,17 +1336,44 @@ nodes:
     stage: gcse
     kind: procedure
     probe: Find the original amount, given the amount after a percentage change.
-    needs: [multiplier_method, inverse_operations]
+    needs: [undo_percentage_change, multiplier_method]
     note: >
       Named in examiner reports every year. The usual answer takes 20% off the
       new price, which is not the old price - and the student who does that can
       often do every other percentage question on the paper.
 
+  - id: undo_percentage_change
+    name: Undoing a percentage change
+    level: 1
+    kind: procedure
+    probe: >-
+      Given an amount after a percentage change, and the multiplier that made
+      it, divide by the multiplier to get back to the original - such as
+      272 / 0.85 = 320. The answer is a whole number.
+    needs: [multiplier_method, which_amount_is_100]
+    note: >-
+      Split out of reverse percentages so the walk can tell "cannot undo the
+      change" apart from "cannot find the multiplier". The usual wrong answers
+      add the percentage back on (272 x 1.15) or take it off again (272 x 0.85).
+
+  - id: which_amount_is_100
+    name: Which amount is the 100%
+    level: 2
+    kind: concept
+    probe: >-
+      Say which amount is the 100% in a percentage change, and what percentage
+      of it the other amount is - after 15% off, the sale price is 85% of the
+      original price, not 100% of itself.
+    needs: []
+    note: >-
+      The idea behind the commonest reverse percentage mistake: taking 15% of
+      the sale price, as if the sale price were the 100%.
+
   - id: multiplier_method
     name: Percentages as multipliers
-    level: 1
+    level: 2
     kind: concept
-    probe: Say what single number an amount is multiplied by for a given percentage change, and what undoes it.
+    probe: Say what single number an amount is multiplied by for a given percentage change.
     needs: [percentage_as_decimal]
     note: >
       The idea the whole topic rests on. Without it, increase, decrease, reverse
@@ -1376,7 +1403,7 @@ nodes:
 
   - id: percentage_as_decimal
     name: Percentages as decimals
-    level: 2
+    level: 3
     kind: procedure
     probe: Write a percentage as a decimal and back again.
     needs: [place_value]

@@ -116,7 +116,7 @@
   "mode_and_range": "Practise picking out the most common value and the gap between highest and lowest, including a list like 2, 4, 4, 6, 6, 9 which has two modes, and one like 1, 2, 3, 4 which has none. Search \"mode and range GCSE\".",
   "modulus_graph": "Practise sketching graphs like y = |x - 2| by drawing the normal line first then flipping the part below the x-axis upward, and marking the vertex at (2, 0). Search \"sketching modulus graphs GCSE\".",
   "modulus_meaning": "Practise explaining to a friend what |x| means: it turns any number into its distance from zero, so |-5| = 5 and |5| = 5. Search \"what is the modulus of a number\"..",
-  "multiplier_method": "Get comfortable saying that a 15% increase means multiplying by 1.15, and that dividing by 1.15 undoes it. Search \"percentage multiplier method GCSE\".",
+  "multiplier_method": "Get comfortable saying that a 15% increase means multiplying by 1.15, and a 15% decrease means multiplying by 0.85. Search \"percentage multiplier method GCSE\".",
   "multiply_by_frequency": "Practise multiplying each value by its frequency and adding the results, like 2x5 + 3x4 + 4x1 = 26, without going on to divide for the mean. Search \"sum of fx frequency table\".",
   "multiply_divide_fractions": "Practise multiplying and dividing fractions, like 2/3 x 4/5 or 2/3 divided by 1/2, then simplify your answer. Search \"multiplying dividing fractions simplify GCSE\".",
   "multiply_terms": "Practise working out products like 3 times 2x, and x times x, until answers like 6x and x^2 come out without pausing. Search \"multiplying algebraic terms GCSE\".",
@@ -197,11 +197,13 @@
   "the_bag_gets_smaller": "Be ready to explain to a friend why, in a bag of 5 counters with 2 red, picking a red first changes the next pick's probability from out of 5 to out of 4, with one fewer red counter too. Search \"probability without replacement explain change GCSE\".",
   "total_from_mean_and_count": "Be able to explain to a friend why if 5 numbers have a mean of 8, they must add up to 40. Search \"mean and total GCSE questions\".",
   "two_pairs_of_answers": "Try explaining to someone else why solving y = x + 1 and y = x^2 - 1 together gives two crossing points, not one, and why each x must be paired with the y that came from the same solution, not mixed up with the other one. Search \"why do line and curve intersections give two solutions GCSE\" to see more worked examples.",
+  "undo_percentage_change": "Practise going back: a price was multiplied by 0.85 and is now 68, so divide 68 by 0.85 to get 80. Check by multiplying 80 by 0.85. Search \"reverse percentages multiplier GCSE\".",
   "unit_value": "Practise dividing a total by how many items there are to find the cost of one, like working out the price of 1 pen when 4 pens cost 2.00. Search \"unit value word problems practice\".",
   "use_discriminant": "Practise computing b^2 - 4ac for different quadratics and saying whether that means two roots, one root, or none, like checking 2x^2 + 3x + 5 has b^2 - 4ac = -31. Search \"discriminant number of roots practice\".",
   "use_factor_theorem": "Practise plugging values into f(x) to test if f(a) = 0, then use that to find an unknown constant in a polynomial, such as finding k if (x - 3) is a factor of x^3 + kx - 9. Search \"factor theorem find unknown constant questions\".",
   "what_an_average_is": "Be ready to explain to someone who's never heard the word why one number like a mean score can stand in for a whole set, so you can compare two classes' test results without listing every single mark.",
   "what_probability_means": "Be ready to explain to a friend what it means if a probability is 0, if it is 1, and if it is 1/2, and why something can never have a probability of 1.5. Search \"meaning of probability scale 0 to 1\".",
+  "which_amount_is_100": "For each percentage change you meet, say out loud which amount is the 100% (the one before the change) and what percentage the other amount is of it. Search \"reverse percentages original amount 100%\".",
   "without_replacement": "Practise a bag with 3 red and 2 blue counters: find the chance of picking red then blue without putting the first one back, using 3/5 x 2/4. Search \"probability without replacement tree diagram GCSE\".",
   "write_in_standard_form": "Practise turning ordinary numbers into standard form, including small ones like 0.000047 which becomes 4.7 x 10^-5. Search \"writing numbers in standard form GCSE\"."
 }

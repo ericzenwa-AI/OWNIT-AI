@@ -819,11 +819,11 @@
     "like": "Think of a lamppost you walk from every day. Whether you walk fifty metres to the left or fifty metres to the right, you've still gone fifty metres."
   },
   "multiplier_method": {
-    "what": "Every percentage change is one multiplication. A rise of x% means multiply by (1 + x/100). A fall of x% means multiply by (1 - x/100). To undo it, divide by that same number.",
-    "example": "A 15% increase multiplies by 1.15. To undo a 15% increase, divide by 1.15, not multiply by 0.85.",
-    "wrong": "Students think a 15% increase is undone by a 15% decrease, multiplying by 0.85 to reverse it - this doesn't get back to the start because 15% off the bigger number is more than 15% of the original. They mix up increase and decrease multipliers, using 1.15 when they mean 0.85 or the reverse.",
-    "plain": "Going up by a percentage and coming back down by the same percentage do not cancel out, because the second change works on a different, bigger number. Undoing a percentage change means reversing the exact multiplication that made it, not flipping the sign on the percentage.",
-    "like": "If your pocket money goes up by fifteen percent one week, then down by fifteen percent the next, you end up with less than you started with - the fifteen percent off is fifteen percent of a bigger number."
+    "what": "Every percentage change is one multiplication. A rise of x% means multiply by (1 + x/100). A fall of x% means multiply by (1 - x/100).",
+    "example": "A 15% increase multiplies by 1.15. A 15% decrease multiplies by 0.85.",
+    "wrong": "Students use the percentage on its own as the multiplier (0.15 instead of 1.15), forgetting the 100% that is still there. They mix up increase and decrease multipliers, using 1.15 when they mean 0.85 or the reverse.",
+    "plain": "After a change you still have the whole of what you started with, plus or minus the change. The multiplier says how much of the original you end up with, as a decimal.",
+    "like": "If a price goes down by fifteen percent you still pay eighty five percent of it, so you multiply by 0.85."
   },
   "multiply_by_frequency": {
     "what": "When a value happens more than once, it contributes that many times to the total - so to get the overall total from a frequency table, multiply each value by its frequency, then add all those up.",
@@ -1385,6 +1385,13 @@
     "plain": "When a straight path crosses a bendy path twice, you get two separate crossing points - each one has its own pair of coordinates, and you can't mix the leftover numbers from one crossing with the other.",
     "like": "It's like two friends leaving separate texts with a time and a place - you can't take one friend's time and the other friend's place and call it a plan."
   },
+  "undo_percentage_change": {
+    "what": "If an amount was multiplied by a number to make the new amount, divide the new amount by that same number to get the original back.",
+    "example": "A price was cut by 15%, so it was multiplied by 0.85, and is now 272. The original is 272 / 0.85 = 320. Check: 320 times 0.85 = 272.",
+    "wrong": "Students add 15% of 272 back on (272 times 1.15 = 312.80), or take 15% off again (272 times 0.85 = 231.20). Neither gets back to the start, because the 15% was worked out from the original, not from 272.",
+    "plain": "Multiplying and dividing by the same number cancel out. So the way back from a percentage change is to divide by the multiplier that made it, not to add or take off the percentage again.",
+    "like": "If a recipe was scaled by 1.5 to make it bigger, you get the original amounts back by dividing by 1.5, not by taking a third off."
+  },
   "unit_value": {
     "what": "If you know what several identical items cost together, you find one item's cost by dividing by how many there are. That single value then lets you scale up to any other number you want.",
     "example": "5 pens cost 2 pounds. One pen: 2 / 5 = 0.40 pounds. So 8 pens would cost 8 x 0.40 = 3.20 pounds.",
@@ -1419,6 +1426,13 @@
     "wrong": "Students say a probability of 0 means something is 'very unlikely' rather than impossible, and treat 1 as 'very likely' rather than certain - so they'll accept an answer like 1.2 or -0.3 without noticing it's impossible, because they haven't locked onto the fact that probability can't go outside 0 to 1.",
     "plain": "Nought means it never happens and one means it always happens. A half means it happens about half the times you try. Nothing can happen more often than always, so no chance is ever bigger than one.",
     "like": "Like the share of a cake you are handed - none of it, all of it, or half of it. Nobody can be handed more cake than there is."
+  },
+  "which_amount_is_100": {
+    "what": "In a percentage change, the 100% is the amount before the change. The percentage is always worked out from that amount, not from the new one.",
+    "example": "After 15% off, the sale price is 85% of the original price. So if the sale price is 272, then 85% of the original is 272.",
+    "wrong": "Students treat the new amount as the 100% and take 15% of the sale price, as if 15% of 272 were the discount. The discount was 15% of the original, which is a bigger number.",
+    "plain": "Before you work anything out, ask which amount the percentage was taken from. That amount is the whole, the 100%, and the other amount is some percentage of it.",
+    "like": "If a shop takes 15% off, it means 15% of the price on the tag before the sale, not 15% of what you end up paying."
   },
   "without_replacement": {
     "what": "When you pick something and don't put it back, the bag has one fewer item for the second pick, so the second probability is worked out from what's left, not from the original bag. You multiply the first probability by this new, changed second probability.",
