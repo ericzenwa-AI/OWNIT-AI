@@ -2252,6 +2252,21 @@ def font(name: str):
     return FileResponse(path, media_type=kind, headers=FONT_CACHE)
 
 
+# Screenshots of students' results. The folder is kept out of GitHub (see
+# .gitignore): a screenshot is only added to the site once the student has
+# said it can be shown.
+RESULTS = WEB / "results"
+RESULT_NAME = re.compile(r"^[a-z0-9-]+\.png$")
+
+
+@app.get("/results/{name}", include_in_schema=False)
+def result_screenshot(name: str):
+    path = RESULTS / name
+    if not RESULT_NAME.match(name) or not path.is_file():
+        raise HTTPException(404, "No such image.")
+    return FileResponse(path, media_type="image/png", headers=ICON_CACHE)
+
+
 @app.get("/eric.jpg", include_in_schema=False)
 def tutor_photo():
     """Eric's photo on /tutor. Named, like the icons, so nothing else in web/ leaks."""

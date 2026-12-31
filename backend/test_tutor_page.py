@@ -195,3 +195,38 @@ def test_enquiries_show_on_the_admin_page_escaped(client, sent, monkeypatch):
 
 def test_the_reset_script_can_never_clear_enquiries():
     assert "enquiry" in reset_analytics.NEVER
+
+# ---- Results ----------------------------------------------------------------
+
+
+def _results_section():
+    html = PAGE.read_text(encoding="utf-8")
+    return html[html.index('<section id="results">'):html.index('<section id="reviews">')]
+
+
+def test_the_a_level_result_is_first_and_word_for_word():
+    section = _results_section()
+    first = section[section.index('<li class="result"'):section.index("</li>")]
+    assert "An A in A-level Maths" in first
+    assert "One of my students got an A in A-level Maths." in first
+
+
+def test_the_no_promise_line_comes_after_every_result():
+    section = _results_section()
+    assert section.rindex("</li>") < section.index("so I can&rsquo;t promise a grade.")
+
+
+def test_the_screenshot_stays_hidden_until_permission():
+    """Eric shows it once the student has agreed. Until then it is hidden on the
+    page, and the file is kept out of the public GitHub repo."""
+    section = _results_section()
+    tag = re.search(r'<img class="proof"[^>]*>', section).group(0)
+    assert " hidden" in tag
+    assert 'alt="WhatsApp message from a student saying their exams went well and they got an A"' in tag
+    ignore = (PAGE.parent.parent / ".gitignore").read_text(encoding="utf-8")
+    assert "web/results/" in ignore.splitlines()
+
+
+@pytest.mark.parametrize("name", ["..%2Feric.jpg", "..%2F..%2Fbackend%2F.env", "x.jpg", "Result.png", "nothing-here.png"])
+def test_only_result_screenshots_are_served(client, name):
+    assert client.get(f"/results/{name}").status_code == 404

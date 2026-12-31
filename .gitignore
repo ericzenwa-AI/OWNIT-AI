@@ -23,3 +23,7 @@ backend/*_checked.json
 
 # Downloaded from /admin/bank.jsonl to check - the live copy, not the shelf.
 data/live_bank.jsonl
+
+# Screenshots of students' results for /tutor. Kept off GitHub (the repo is
+# public) until the student has said it can be shown.
+web/results/

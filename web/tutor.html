@@ -242,6 +242,22 @@
   .review .stars { color: var(--muted); letter-spacing: 0.1em; font-size: 1rem; margin-bottom: 0.4rem; }
   .review blockquote { margin: 0; color: var(--ink); }
 
+  /* Results: what students went on to get. A screenshot can sit beside a
+     result, but only shows once the student has said it can be used. */
+  .results { display: grid; gap: 1rem; max-width: 46rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+  .result { display: grid; gap: 1rem 1.4rem; align-items: center; margin: 0;
+            grid-template-columns: minmax(0, 1fr); background: var(--card);
+            border: 1px solid var(--line); border-radius: 16px;
+            padding: 1.2rem 1.4rem; box-shadow: var(--lift); }
+  .result:has(.proof:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); }
+  @media (max-width: 640px) {
+    .result:has(.proof:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  }
+  .result h3 { margin: 0 0 0.3rem; font-size: 1.15rem; font-weight: 600; }
+  .result p { margin: 0; }
+  .result .proof { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .result .proof[hidden] { display: none; }
+
   form { display: grid; gap: 0.9rem; max-width: 36rem; }
   label { display: grid; gap: 0.3rem; font-size: 0.95rem; font-weight: 500; }
   label small { color: var(--faint); font-weight: 400; }
@@ -367,6 +383,23 @@
       <p class="muted" style="margin:0">2:1, Coventry University</p>
     </div>
   </div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <ul class="results">
+    <li class="result" id="result-a-level">
+      <div>
+        <h3>An A in A-level Maths</h3>
+        <p class="muted">One of my students got an A in A-level Maths.</p>
+      </div>
+      <!-- Hidden until the student has said it can be shown. The file is not
+           in GitHub or on the live site until then. -->
+      <img class="proof" src="/results/result-a-grade.png" width="510" height="222" loading="lazy" hidden
+           alt="WhatsApp message from a student saying their exams went well and they got an A">
+    </li>
+  </ul>
+  <p class="muted">Every student is different, so I can&rsquo;t promise a grade.</p>
 </section>
 
 <section id="reviews">
