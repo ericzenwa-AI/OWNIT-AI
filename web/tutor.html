@@ -8,21 +8,21 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://ownitmaths.com/tutor">
-<meta name="description" content="One-to-one online Maths tutoring for GCSE, A-level and Further Maths, &pound;25 an hour. AQA, Edexcel and OCR. English to GCSE too.">
+<meta name="description" content="One-to-one online Maths tutoring for GCSE, A-level and Further Maths, &pound;35 an hour. AQA, Edexcel and OCR. English to GCSE too.">
 
 <!-- How the link looks when it is shared: WhatsApp, Facebook, LinkedIn, X. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ownIT">
 <meta property="og:url" content="https://ownitmaths.com/tutor">
 <meta property="og:title" content="Online Maths Tutor | GCSE, A-level &amp; Further Maths | Eric Ezenwa">
-<meta property="og:description" content="One-to-one online Maths tutoring for GCSE, A-level and Further Maths, &pound;25 an hour. AQA, Edexcel and OCR. English to GCSE too.">
+<meta property="og:description" content="One-to-one online Maths tutoring for GCSE, A-level and Further Maths, &pound;35 an hour. AQA, Edexcel and OCR. English to GCSE too.">
 <meta property="og:image" content="https://ownitmaths.com/eric.jpg">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Eric Ezenwa pointing at a board while teaching">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Online Maths Tutor | GCSE, A-level &amp; Further Maths | Eric Ezenwa">
-<meta name="twitter:description" content="One-to-one online Maths tutoring for GCSE, A-level and Further Maths, &pound;25 an hour. AQA, Edexcel and OCR. English to GCSE too.">
+<meta name="twitter:description" content="One-to-one online Maths tutoring for GCSE, A-level and Further Maths, &pound;35 an hour. AQA, Edexcel and OCR. English to GCSE too.">
 <meta name="twitter:image" content="https://ownitmaths.com/eric.jpg">
 
 <!-- For search engines: who Eric is and what the tutoring is. Every value is
@@ -69,12 +69,12 @@
       "provider": {
         "@id": "https://ownitmaths.com/tutor#eric"
       },
-      "description": "One-to-one online Maths tutoring for GCSE, A-level and Further Maths, \u00a325 an hour. AQA, Edexcel and OCR. English to GCSE too.",
+      "description": "One-to-one online Maths tutoring for GCSE, A-level and Further Maths, \u00a335 an hour. AQA, Edexcel and OCR. English to GCSE too.",
       "offers": {
         "@type": "Offer",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "25",
+          "price": "35",
           "priceCurrency": "GBP",
           "unitCode": "HUR",
           "unitText": "hour"
@@ -273,6 +273,27 @@
   .said.bad { color: var(--bad); }
   .small-print { color: var(--faint); font-size: 0.85rem; }
 
+  .hero h1 { font-size: clamp(30px, 5vw, 50px); }
+  .starts { margin-top: 2rem; }
+  .starts h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.8rem; }
+  .starts .steps { margin: 0; }
+
+  /* Phones only. Fixed to the bottom, and slides away while the form is on
+     screen so it never covers a box someone is typing in. */
+  .phone-bar { display: none; }
+  @media (max-width: 760px) {
+    body { padding-bottom: 76px; }
+    .phone-bar {
+      display: flex; gap: 0.6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+      padding: 0.6rem 16px calc(0.6rem + env(safe-area-inset-bottom));
+      background: var(--card); border-top: 1px solid var(--line);
+      transition: transform 0.2s ease, visibility 0.2s;
+    }
+    .phone-bar .button { flex: 1; min-height: 44px; }
+    .phone-bar.away { transform: translateY(110%); visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) { .phone-bar { transition: none; } }
+
   footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line);
            color: var(--faint); font-size: 0.88rem; }
 </style>
@@ -290,14 +311,21 @@
 
 <header class="hero">
   <div>
-  <h1>Online Maths and English tutor</h1>
-  <p class="lede">I&rsquo;m Eric Ezenwa. GCSE and A-level Maths, and Key Stage 3 to GCSE English.
-    When a student is stuck, I find what&rsquo;s missing underneath the question,
-    so lessons fix the cause, not just the one question.</p>
+  <h1>Stuck on GCSE or A-level Maths? I find what&rsquo;s missing and we fix it.</h1>
+  <p class="lede">I&rsquo;m Eric Ezenwa, an online Maths and English tutor. Maths to A-level
+    and Further Maths, English to GCSE. &pound;35 an hour.</p>
   <div class="buttons">
-    <a class="button primary" href="#enquire">Send an enquiry</a>
+    <a class="button primary" href="#enquire" data-track="cta_free_call">Book a free 15-minute call</a>
     <a class="button secondary" href="https://wa.me/447552977038" target="_blank" rel="noopener" data-track="whatsapp">Message me on WhatsApp</a>
-    <a class="button secondary" href="/start" data-track="cta_start">Try ownIT free <span class="beta">beta</span></a>
+  </div>
+  <div class="starts">
+    <h2>How it starts</h2>
+    <ol class="steps">
+      <li>Message me or send the form. I reply within 24 hours.</li>
+      <li>We have a free 15-minute call about where you or your child is stuck.
+        We also agree homework and payment.</li>
+      <li>If we&rsquo;re a good fit, we book the first lesson.</li>
+    </ol>
   </div>
   </div>
   <img class="photo" src="/eric.jpg" width="640" height="640"
@@ -310,6 +338,40 @@
   <div class="fact"><strong>DBS checked (2021)</strong><span>Certificate issued 2021</span></div>
   <div class="fact"><strong>Imperium Education</strong><span>Tutor with this UK tutoring company since November 2021</span></div>
 </div>
+
+<section id="results">
+  <h2>Results</h2>
+  <ul class="results">
+    <li class="result" id="result-a-level">
+      <div>
+        <h3>An A in A-level Maths</h3>
+        <p class="muted">One of my students got an A in A-level Maths.</p>
+      </div>
+      <!-- Hidden until the student has said it can be shown. The file is not
+           in GitHub or on the live site until then. -->
+      <img class="proof" src="/results/result-a-grade.png" width="510" height="222" loading="lazy" hidden
+           alt="WhatsApp message from a student saying their exams went well and they got an A">
+    </li>
+    <li class="result" id="result-c-to-b">
+      <div>
+        <h3>From a C to a B</h3>
+        <p class="muted">One Year 12 student was on a C in A-level Maths. They finished
+          with a B and got into university in Manchester.</p>
+      </div>
+      <!-- Hidden until the student has said it can be shown. The file is not
+           in GitHub or on the live site until then. -->
+      <img class="proof" src="/results/result-b-grade.png" width="480" height="638" loading="lazy" hidden
+           alt="WhatsApp message from a student saying they got a B and their university accepted them">
+    </li>
+    <li class="result" id="result-passes">
+      <div>
+        <h3>At least 10 A-level Maths passes</h3>
+        <p class="muted">At least 10 of my students have passed A-level Maths.</p>
+      </div>
+    </li>
+  </ul>
+  <p class="muted">Every student is different, so I can&rsquo;t promise a grade.</p>
+</section>
 
 <section>
   <h2>What I teach</h2>
@@ -338,7 +400,7 @@
   <h2>Price and times</h2>
   <div class="two">
     <div class="card">
-      <h3>&pound;25 per hour</h3>
+      <h3>&pound;35 per hour</h3>
       <p class="muted" style="margin:0">All subjects, all levels. Lessons are online.</p>
     </div>
     <div class="card">
@@ -362,13 +424,14 @@
     <li><strong>Climb back up.</strong> Step by step, back to the question you
       started with, until you can do it yourself.</li>
   </ol>
-  <div class="card" style="max-width:42rem">
-    <h3>ownIT <span class="beta">beta</span></h3>
-    <p class="muted">To find the gap, I built <a href="/start" data-track="cta_start">ownIT</a>,
-      a Maths diagnostic that does this check one question at a time. It&rsquo;s in
-      beta, and you can try it free before booking anything.</p>
-    <a class="button secondary small" href="/start" data-track="cta_start">Try ownIT</a>
-  </div>
+</section>
+
+<section id="ownit">
+  <h2>Try ownIT <span class="beta">beta</span></h2>
+  <p class="muted" style="max-width:42rem">To find the gap, I built <a href="/start" data-track="cta_start">ownIT</a>,
+    a Maths diagnostic that does this check one question at a time. It&rsquo;s in
+    beta, and you can try it free before booking anything.</p>
+  <a class="button secondary small" href="/start" data-track="cta_start">Try ownIT</a>
 </section>
 
 <section>
@@ -383,23 +446,6 @@
       <p class="muted" style="margin:0">2:1, Coventry University</p>
     </div>
   </div>
-</section>
-
-<section id="results">
-  <h2>Results</h2>
-  <ul class="results">
-    <li class="result" id="result-a-level">
-      <div>
-        <h3>An A in A-level Maths</h3>
-        <p class="muted">One of my students got an A in A-level Maths.</p>
-      </div>
-      <!-- Hidden until the student has said it can be shown. The file is not
-           in GitHub or on the live site until then. -->
-      <img class="proof" src="/results/result-a-grade.png" width="510" height="222" loading="lazy" hidden
-           alt="WhatsApp message from a student saying their exams went well and they got an A">
-    </li>
-  </ul>
-  <p class="muted">Every student is different, so I can&rsquo;t promise a grade.</p>
 </section>
 
 <section id="reviews">
@@ -422,6 +468,31 @@
       <blockquote>Eric is is good tutor I recommend him , he patient and supportive.</blockquote></figure>
     <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <blockquote>My son seems to like Eric. They got on well. Unfortunately we have not continued with the lessons due to some logistics problem.</blockquote></figure>
+  </div>
+</section>
+
+<section id="paying">
+  <h2>You&rsquo;ll know what you&rsquo;re paying for</h2>
+  <div style="max-width:42rem">
+    <p>When your child has a tutor, it can be hard to know what&rsquo;s really happening
+      in the lessons. I want you to see it.</p>
+    <p class="muted">After each lesson, I message you about what we worked on.</p>
+    <p class="muted">For Maths, your child brings a question they&rsquo;re stuck on and answers
+      a few short questions on <a href="/start" data-track="cta_start">ownIT</a>, the tool I built.
+      It shows the gap to start with. ownIT is in beta, so I check what it finds myself.</p>
+    <p class="muted">I&rsquo;m also building ownIT for parents, with test papers, the gaps they
+      show and a report in plain words. It isn&rsquo;t ready yet.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>Common questions</h2>
+  <div class="two">
+    <div class="card"><h3>How do lessons work?</h3><p class="muted" style="margin:0">One-to-one on Microsoft Teams, with a whiteboard.</p></div>
+    <div class="card"><h3>How will I know how my child is doing?</h3><p class="muted" style="margin:0">I message you after each lesson.</p></div>
+    <div class="card"><h3>What if we need to cancel?</h3><p class="muted" style="margin:0">Tell me at least an hour before the lesson.</p></div>
+    <div class="card"><h3>How quickly do you reply?</h3><p class="muted" style="margin:0">Within 24 hours.</p></div>
+    <div class="card"><h3>Does ownIT replace the tutor?</h3><p class="muted" style="margin:0">No. ownIT helps find the gap. I do the teaching.</p></div>
   </div>
 </section>
 
@@ -459,6 +530,13 @@
   <p>Eric Ezenwa, Maths and English tutor. <a href="/">ownIT</a> is in beta.</p>
 </footer>
 
+</div>
+
+<!-- Phones only: the two ways to get in touch, always in reach. It moves
+     out of the way while the enquiry form is on screen. -->
+<div class="phone-bar" id="phone-bar">
+  <a class="button primary small" href="#enquire" data-track="cta_free_call">Free 15-minute call</a>
+  <a class="button secondary small" href="https://wa.me/447552977038" target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a>
 </div>
 
 <script>
@@ -523,6 +601,15 @@ form.addEventListener('submit', async (event) => {
     say('That did not send. Check your connection and try again.', false);
   }
 });
+
+// ---- The phone bar steps aside while the form is on screen ---------------
+const bar = document.getElementById('phone-bar');
+const enquire = document.getElementById('enquire');
+if (bar && enquire && 'IntersectionObserver' in window) {
+  new IntersectionObserver(entries => {
+    bar.classList.toggle('away', entries[0].isIntersecting);
+  }).observe(enquire);
+}
 
 function say(text, good) {
   said.textContent = text;

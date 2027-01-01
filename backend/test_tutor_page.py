@@ -68,7 +68,7 @@ def test_ownit_is_always_called_beta():
 
 def test_the_confirmed_details_are_on_the_page():
     visible = read(PAGE).visible
-    for fact in ("£25 per hour", "Monday to Saturday", "9am to 8pm UK time",
+    for fact in ("£35 per hour", "Monday to Saturday", "9am to 8pm UK time",
                  "Not available on Sundays", "Further Maths",
                  "AQA, OCR and Edexcel", "drericezenwa@gmail.com",
                  "Message me on WhatsApp", "All subjects, all levels",
@@ -115,14 +115,16 @@ def test_every_review_is_on_the_page_word_for_word():
 
 
 def test_nothing_unconfirmed_is_on_the_page():
-    """No first-lesson offer or packages yet, and the page must not say where
-    Eric is based. Reviews are the reviewers' own words, so they're left out."""
+    """The free 15-minute call is Eric's offer. Nothing else is: no free or
+    trial lessons, packages or discounts, and the page must not say where Eric
+    is based. Reviews are the reviewers' own words, so they're left out."""
     visible = _squash(read(PAGE).visible)
     for review in REVIEWS:
         visible = visible.replace(review, "")
     visible = visible.lower()
-    assert visible.count("£") == 1  # the hourly price, nothing else
-    for unconfirmed in ("first lesson", "free lesson", "trial", "package", "discount"):
+    assert visible.count("£") == 2  # the hourly price, at the top and in Price
+    assert visible.count("£35") == 2
+    for unconfirmed in ("free lesson", "free first lesson", "trial", "package", "discount"):
         assert unconfirmed not in visible, unconfirmed
     for place in ("coventry-based", "based in", "near you", "in person"):
         assert place not in visible
@@ -201,7 +203,8 @@ def test_the_reset_script_can_never_clear_enquiries():
 
 def _results_section():
     html = PAGE.read_text(encoding="utf-8")
-    return html[html.index('<section id="results">'):html.index('<section id="reviews">')]
+    start = html.index('<section id="results">')
+    return html[start:html.index("</section>", start)]
 
 
 def test_the_a_level_result_is_first_and_word_for_word():
@@ -230,3 +233,64 @@ def test_the_screenshot_stays_hidden_until_permission():
 @pytest.mark.parametrize("name", ["..%2Feric.jpg", "..%2F..%2Fbackend%2F.env", "x.jpg", "Result.png", "nothing-here.png"])
 def test_only_result_screenshots_are_served(client, name):
     assert client.get(f"/results/{name}").status_code == 404
+
+
+def test_the_a_comes_first_then_c_to_b_then_the_passes():
+    section = _results_section()
+    order = [section.index(h) for h in (
+        "An A in A-level Maths", "From a C to a B", "At least 10 A-level Maths passes")]
+    assert order == sorted(order)
+    assert "One Year 12 student was on a C in A-level Maths. They finished" in section
+    assert "At least 10 of my students have passed A-level Maths." in section
+    assert "English" not in section  # the first review covers it
+
+
+def test_both_screenshots_are_hidden():
+    tags = re.findall(r'<img class="proof"[^>]*>', _results_section())
+    assert len(tags) == 2 and all(" hidden" in tag for tag in tags)
+    assert any('alt="WhatsApp message from a student saying they got a B and their '
+               'university accepted them"' in tag for tag in tags)
+
+
+def test_results_come_straight_after_the_facts():
+    html = PAGE.read_text(encoding="utf-8")
+    facts_end = html.index('<div class="facts">')
+    assert html.index("<section", facts_end) == html.index('<section id="results">')
+
+
+def test_the_top_offers_the_free_call_first_and_whatsapp_second():
+    html = PAGE.read_text(encoding="utf-8")
+    hero = html.split('<header class="hero">', 1)[1].split("</header>", 1)[0]
+    buttons = re.findall(r'<a class="button (\w+)"[^>]*>([^<]+)</a>', hero)
+    assert buttons == [("primary", "Book a free 15-minute call"),
+                       ("secondary", "Message me on WhatsApp")]
+    assert 'href="#enquire" data-track="cta_free_call"' in hero
+    assert "/start" not in hero  # Try ownIT has its own section lower down
+    for step in ("Message me or send the form. I reply within 24 hours.",
+                 "If we&rsquo;re a good fit, we book the first lesson."):
+        assert step in hero
+    assert 'id="ownit"' in html
+
+
+def test_the_parent_section_and_common_questions_are_erics_words():
+    visible = _squash(read(PAGE).visible)
+    for line in (
+        "After each lesson, I message you about what we worked on.",
+        "ownIT is in beta, so I check what it finds myself.",
+        "It isn’t ready yet.",
+        "One-to-one on Microsoft Teams, with a whiteboard.",
+        "Tell me at least an hour before the lesson.",
+        "No. ownIT helps find the gap. I do the teaching.",
+    ):
+        assert line in visible, line
+    html = PAGE.read_text(encoding="utf-8")
+    assert html.index('id="paying"') < html.index('id="questions"') < html.index('id="enquire"')
+
+
+def test_the_phone_bar_never_covers_the_form():
+    """Phones only, and it steps aside while the enquiry section is on screen."""
+    html = PAGE.read_text(encoding="utf-8")
+    assert '<div class="phone-bar" id="phone-bar">' in html
+    assert ".phone-bar { display: none; }" in html
+    assert "bar.classList.toggle('away', entries[0].isIntersecting)" in html
+    assert ").observe(enquire);" in html

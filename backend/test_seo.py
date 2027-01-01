@@ -70,9 +70,10 @@ def test_tutor_title_description_and_heading_are_erics_words():
     assert ("<title>Online Maths Tutor | GCSE, A-level &amp; Further Maths | "
             "Eric Ezenwa</title>") in TUTOR
     assert ('<meta name="description" content="One-to-one online Maths tutoring '
-            'for GCSE, A-level and Further Maths, &pound;25 an hour. AQA, Edexcel '
+            'for GCSE, A-level and Further Maths, &pound;35 an hour. AQA, Edexcel '
             'and OCR. English to GCSE too.">') in TUTOR
-    assert "<h1>Online Maths and English tutor</h1>" in TUTOR
+    assert ("<h1>Stuck on GCSE or A-level Maths? I find what&rsquo;s missing "
+            "and we fix it.</h1>") in TUTOR
     hero = TUTOR.split('<header class="hero">', 1)[1].split("</header>", 1)[0]
     assert "Eric Ezenwa" in hero  # his name stays near the top
 
@@ -122,8 +123,8 @@ def test_every_fact_in_the_structured_data_is_on_the_page():
         assert degree in visible
     assert "Further Maths" in visible and "Key Stage 3 to GCSE" in visible
     price = service["offers"]["priceSpecification"]
-    assert (price["price"], price["priceCurrency"]) == ("25", "GBP")
-    assert "\u00a325 per hour" in visible
+    assert (price["price"], price["priceCurrency"]) == ("35", "GBP")
+    assert "\u00a335 per hour" in visible
     hours = service["hoursAvailable"]
     assert hours["dayOfWeek"][0] == "Monday" and hours["dayOfWeek"][-1] == "Saturday"
     assert "Monday to Saturday" in visible and "9am to 8pm" in visible

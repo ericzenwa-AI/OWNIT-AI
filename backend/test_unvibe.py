@@ -71,7 +71,8 @@ def test_accent_is_only_for_the_main_action():
 
 
 def test_beta_is_still_said_wherever_ownit_is_described_on_tutor():
-    assert TUTOR.count('class="beta">beta</span>') == 2
+    assert TUTOR.count('class="beta">beta</span>') == 1  # on the Try ownIT heading
+    assert "ownIT is in beta, so I check what it finds myself." in TUTOR
     assert "ownIT</a> is in beta" in TUTOR
 
 
