@@ -129,143 +129,218 @@
   }
 </style>
 
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Same colours and type as the front page, so it reads as one site. Every
-     fact on this page was given by Eric: nothing here is filled in by guess.
-     Price, availability and the business email address are left off until
-     he gives them. */
+  /* Newsreader, a book serif, for headings only. Stored on this site, under
+     the SIL Open Font License 1.1 (/fonts/OFL-Newsreader.txt). */
+  @font-face {
+    font-family: 'Newsreader';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url(/fonts/newsreader-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Newsreader';
+    font-style: italic;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url(/fonts/newsreader-italic-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+</style>
+
+<style>
+  /* A private tutor's page, not a product page: warm paper, a book serif for
+     headings, hairlines instead of boxes, and one deep navy for the main
+     action. Every fact on this page was given by Eric: nothing here is
+     filled in by guess. */
   :root {
-    --bg:      #F8F8F8;
+    --bg:      #FAF8F4;
     --card:    #FFFFFF;
-    --sunk:    #F0F0F2;
-    --ink:     #0B0B0D;
-    --muted:   #4A4D55;
-    --faint:   #686B73;
-    --line:    #E6E6EA;
-    --accent:  #0071E3;
+    --sunk:    #F2EFE8;
+    --ink:     #15171C;
+    --muted:   #4C5058;
+    --faint:   #62666E;
+    --line:    #E4DFD5;
+    --accent:  #1C2E4A;
     --on-accent: #FFFFFF;
     --good:    #2F6B4F;
     --bad:     #8C3B2E;
-    --lift: 0 1px 2px rgba(11, 11, 13, 0.04), 0 10px 30px -10px rgba(11, 11, 13, 0.12);
-    --shell: 60rem;
+    --shell: 72rem;
     --sans: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0B0B0D; --card: #151518; --sunk: #111113; --ink: #F2F2F4;
-      --muted: #A6A9B1; --faint: #82858D; --line: #26262B;
-      --accent: #3D9BFF; --on-accent: #0B0B0D; --good: #7FC4A8; --bad: #F0957C;
-      --lift: none;
+      --bg: #111214; --card: #18191C; --sunk: #1C1D21; --ink: #F1EFEA;
+      --muted: #B0B2B8; --faint: #8E9198; --line: #2A2B30;
+      --accent: #D9E2F0; --on-accent: #111214; --good: #7FC4A8; --bad: #F0957C;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0B0B0D; --card: #151518; --sunk: #111113; --ink: #F2F2F4;
-    --muted: #A6A9B1; --faint: #82858D; --line: #26262B;
-    --accent: #3D9BFF; --on-accent: #0B0B0D; --good: #7FC4A8; --bad: #F0957C;
-    --lift: none;
+    --bg: #111214; --card: #18191C; --sunk: #1C1D21; --ink: #F1EFEA;
+    --muted: #B0B2B8; --faint: #8E9198; --line: #2A2B30;
+    --accent: #D9E2F0; --on-accent: #111214; --good: #7FC4A8; --bad: #F0957C;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--sans); font-size: 17px; line-height: 1.6;
-    -webkit-font-smoothing: antialiased; padding-inline: 20px;
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; padding-inline: 24px;
   }
   .shell { max-width: var(--shell); margin-inline: auto; }
   p { margin: 0 0 1rem; }
-  a { color: var(--ink); }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  .muted { color: var(--muted); }
+  .nb { white-space: nowrap; }  /* keeps "A-level" on one line */
+  h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; }
 
+  /* ---- Top bar ---- */
   nav { display: flex; align-items: center; justify-content: space-between;
-        gap: 1rem; padding-block: 1.1rem; }
-  .wordmark { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em;
+        gap: 1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+  .wordmark { font-family: var(--serif); font-size: 1.35rem; letter-spacing: -0.01em;
               color: var(--ink); text-decoration: none; }
-  nav .links { display: flex; align-items: center; gap: 1.2rem; }
+  nav .links { display: flex; align-items: center; gap: 1.8rem; }
   nav .links a.quiet { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  nav .links a.quiet:hover { color: var(--ink); }
+  @media (max-width: 760px) { nav .links a.quiet { display: none; } }
 
+  /* ---- Buttons: square-shouldered, not pills ---- */
   .button {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 0.7rem 1.3rem; border-radius: 999px;
+    min-height: 48px; padding: 0.75rem 1.5rem; border-radius: 6px;
     font: inherit; font-weight: 500; font-size: 1rem; text-decoration: none;
     border: 1px solid transparent; cursor: pointer;
   }
   .button.primary { background: var(--accent); color: var(--on-accent); }
-  .button.secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
-  .button.small { min-height: 36px; padding: 0.4rem 1rem; font-size: 0.92rem; }
+  .button.secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .button.small { min-height: 40px; padding: 0.45rem 1.1rem; font-size: 0.93rem; }
   .button:disabled { opacity: 0.6; cursor: default; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
-  .hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 2rem; align-items: center;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
-  .hero .photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px;
-                 border: 1px solid var(--line); box-shadow: var(--lift); }
+  /* ---- Opening ---- */
+  .hero { padding-block: 5rem 4rem; display: grid; gap: 3rem 4.5rem; align-items: center;
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 66px); line-height: 1.04;
+             letter-spacing: -0.02em; margin: 0 0 1.6rem; }
+  .hero .lede { font-size: clamp(1.08rem, 1.8vw, 1.25rem); color: var(--muted);
+                max-width: 36rem; margin-bottom: 2.2rem; }
+  .hero .photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+                 object-position: 78% 30%; border-radius: 4px; }
+  .starts { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 2.4rem; }
+  .starts h2 { font-size: 1.6rem; margin: 0 0 1.4rem; }
+  .starts .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem;
+                   max-width: none; margin: 0; }
+  .starts .steps li { padding: 0; color: var(--muted); }
+  .starts .steps li::before { position: static; display: block; width: auto; height: auto;
+                              border: 0; background: none; border-radius: 0; margin-bottom: 0.5rem;
+                              font-family: var(--serif); font-size: 2.2rem; line-height: 1;
+                              font-weight: 300; color: var(--ink); }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-top: 2rem; }
-    .hero .photo { max-width: 18rem; order: -1; }
+    .hero { grid-template-columns: 1fr; padding-block: 2.2rem 2.5rem; gap: 2rem; }
+    .hero .photo { order: -1; aspect-ratio: 5 / 4; object-position: 70% 25%; }
+    .starts .steps { grid-template-columns: 1fr; gap: 1.4rem; }
   }
-  .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08;
-             letter-spacing: -0.035em; font-weight: 500; margin: 0 0 1.2rem; }
-  .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted);
-                max-width: 40rem; margin-bottom: 1.8rem; }
 
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-           gap: 0.8rem; margin-bottom: 3.5rem; }
-  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-          padding: 1rem 1.1rem; box-shadow: var(--lift); }
-  .fact strong { display: block; font-size: 1.05rem; font-weight: 600; }
+  /* ---- The four facts: a ruled strip ---- */
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+           border-block: 1px solid var(--line); margin-bottom: 1rem; }
+  .fact { padding: 1.6rem 1.4rem; border-left: 1px solid var(--line); }
+  .fact:first-child { border-left: 0; padding-left: 0; }
+  .fact strong { display: block; font-family: var(--serif); font-weight: 400;
+                 font-size: 1.45rem; line-height: 1.2; margin-bottom: 0.35rem; }
   .fact span { color: var(--muted); font-size: 0.92rem; }
+  @media (max-width: 900px) {
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fact, .fact:first-child { padding: 1.3rem 1rem 1.3rem 0; border-left: 0; }
+    .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
 
-  section { padding-block: 2.2rem; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em;
-       font-weight: 500; margin: 0 0 1.2rem; }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-          padding: 1.3rem 1.4rem; box-shadow: var(--lift); }
-  .card h3 { margin: 0 0 0.6rem; font-size: 1.15rem; font-weight: 600; }
-  .card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
-  .card li { margin-bottom: 0.3rem; }
-  .muted { color: var(--muted); }
-  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.2rem; max-width: 42rem; }
-  .steps li { counter-increment: step; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
-  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem;
-                      width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--sunk);
-                      border: 1px solid var(--line); display: grid; place-items: center;
-                      font-size: 0.9rem; font-weight: 600; }
-  .beta { display: inline-block; font-size: 0.8rem; font-weight: 500;
-          padding: 0.05rem 0.5rem; border-radius: 999px;
+  /* ---- Sections: heading on the left, words on the right ---- */
+  section { padding-block: 4.5rem; border-top: 1px solid var(--line);
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem 4rem; }
+  #results { border-top: 0; }
+  section > h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1;
+                 letter-spacing: -0.015em; margin: 0; }
+  section > .body { min-width: 0; }
+  @media (max-width: 860px) {
+    section { grid-template-columns: 1fr; padding-block: 3.2rem; }
+  }
+  h3 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 0.4rem; }
+
+  /* Lists set as ruled rows, not cards */
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.4rem 2rem;
+               padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+  .rows > li h3 { margin: 0; }
+  .rows > li p { margin: 0; color: var(--muted); }
+  .rows.plain > li { grid-template-columns: 1fr; }
+  @media (max-width: 640px) { .rows > li { grid-template-columns: 1fr; } }
+  .note { color: var(--muted); margin-top: 1.4rem; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: step; position: relative; }
+  .steps li::before { content: counter(step, decimal-leading-zero); }
+  .method li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); padding-block: 1.3rem;
+               border-bottom: 1px solid var(--line); color: var(--muted); }
+  .method li:first-child { border-top: 1px solid var(--line); }
+  .method li::before { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2;
+                       font-weight: 300; color: var(--ink); }
+  .method strong { color: var(--ink); font-weight: 600; }
+  .intro { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4;
+           color: var(--ink); max-width: 40rem; margin-bottom: 2rem; }
+
+  .beta { display: inline-block; font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
+          padding: 0.05rem 0.5rem; border-radius: 4px; letter-spacing: 0;
           border: 1px solid var(--line); color: var(--muted); vertical-align: middle; }
+  .panel { background: var(--sunk); border-radius: 6px; padding: 1.8rem 2rem; }
 
-  .reviews { columns: 3 16rem; column-gap: 1rem; }
-  .review { break-inside: avoid; margin: 0 0 1rem; background: var(--card);
-            border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.3rem;
-            box-shadow: var(--lift); }
-  .review .stars { color: var(--muted); letter-spacing: 0.1em; font-size: 1rem; margin-bottom: 0.4rem; }
-  .review blockquote { margin: 0; color: var(--ink); }
-
-  /* Results: what students went on to get. A screenshot can sit beside a
-     result, but only shows once the student has said it can be used. */
-  .results { display: grid; gap: 1rem; max-width: 46rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
-  .result { display: grid; gap: 1rem 1.4rem; align-items: center; margin: 0;
-            grid-template-columns: minmax(0, 1fr); background: var(--card);
-            border: 1px solid var(--line); border-radius: 16px;
-            padding: 1.2rem 1.4rem; box-shadow: var(--lift); }
+  /* ---- Results ---- */
+  .results { list-style: none; margin: 0 0 1.4rem; padding: 0; border-top: 1px solid var(--line); }
+  .result { display: grid; gap: 1rem 2rem; align-items: center; padding-block: 1.8rem;
+            border-bottom: 1px solid var(--line); grid-template-columns: minmax(0, 1fr); }
   .result:has(.proof:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); }
   @media (max-width: 640px) {
     .result:has(.proof:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   }
-  .result h3 { margin: 0 0 0.3rem; font-size: 1.15rem; font-weight: 600; }
+  .result h3 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); line-height: 1.15; margin: 0 0 0.5rem; }
   .result p { margin: 0; }
-  .result .proof { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .result .proof { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
   .result .proof[hidden] { display: none; }
 
-  form { display: grid; gap: 0.9rem; max-width: 36rem; }
-  label { display: grid; gap: 0.3rem; font-size: 0.95rem; font-weight: 500; }
+  /* ---- Reviews: the first one large, the rest in quiet columns ---- */
+  .reviews { columns: 2 18rem; column-gap: 3rem; }
+  .review { break-inside: avoid; margin: 0 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .review .stars { color: var(--faint); letter-spacing: 0.15em; font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .review blockquote { margin: 0; color: var(--ink); font-family: var(--serif);
+                       font-size: 1.2rem; line-height: 1.5; }
+  #review-lead { column-span: all; border-top: 0; padding: 0 0 2.4rem; margin-bottom: 2.4rem;
+                 border-bottom: 1px solid var(--line); }
+  #review-lead blockquote { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4;
+                            font-style: italic; font-weight: 300; }
+  #review-lead figcaption { color: var(--muted); margin-top: 1rem; font-size: 0.95rem; }
+
+  /* ---- Common questions ---- */
+  .qa { margin: 0; border-top: 1px solid var(--line); }
+  .qa > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.3rem 2rem;
+              padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+  .qa dt { font-family: var(--serif); font-size: 1.3rem; line-height: 1.3; }
+  .qa dd { margin: 0; color: var(--muted); }
+  @media (max-width: 640px) { .qa > div { grid-template-columns: 1fr; } }
+
+  /* ---- Enquiry ---- */
+  form { display: grid; gap: 1rem; max-width: 38rem; }
+  label { display: grid; gap: 0.35rem; font-size: 0.95rem; font-weight: 500; }
   label small { color: var(--faint); font-weight: 400; }
   input, textarea {
     font: inherit; font-size: 1rem; color: var(--ink); background: var(--card);
-    border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.8rem; width: 100%;
+    border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 0.9rem; width: 100%;
   }
-  textarea { min-height: 8rem; resize: vertical; }
+  textarea { min-height: 9rem; resize: vertical; }
   input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .said { min-height: 1.4em; font-size: 0.95rem; }
@@ -273,20 +348,15 @@
   .said.bad { color: var(--bad); }
   .small-print { color: var(--faint); font-size: 0.85rem; }
 
-  .hero h1 { font-size: clamp(30px, 5vw, 50px); }
-  .starts { margin-top: 2rem; }
-  .starts h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.8rem; }
-  .starts .steps { margin: 0; }
-
   /* Phones only. Fixed to the bottom, and slides away while the form is on
      screen so it never covers a box someone is typing in. */
   .phone-bar { display: none; }
   @media (max-width: 760px) {
-    body { padding-bottom: 76px; }
+    body { padding-inline: 20px; padding-bottom: 76px; }
     .phone-bar {
       display: flex; gap: 0.6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
       padding: 0.6rem 16px calc(0.6rem + env(safe-area-inset-bottom));
-      background: var(--card); border-top: 1px solid var(--line);
+      background: var(--bg); border-top: 1px solid var(--line);
       transition: transform 0.2s ease, visibility 0.2s;
     }
     .phone-bar .button { flex: 1; min-height: 44px; }
@@ -294,30 +364,38 @@
   }
   @media (prefers-reduced-motion: reduce) { .phone-bar { transition: none; } }
 
-  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line);
-           color: var(--faint); font-size: 0.88rem; }
+  footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--line);
+           color: var(--faint); font-size: 0.9rem; display: flex; flex-wrap: wrap;
+           justify-content: space-between; gap: 0.5rem 2rem; }
+  footer p { margin: 0; }
 </style>
 </head>
 <body>
 <div class="shell">
 
 <nav>
-  <a class="wordmark" href="/">own<span>IT</span></a>
+  <a class="wordmark" href="/tutor">Eric Ezenwa</a>
   <div class="links">
-    <a class="quiet" href="/start" data-track="cta_start">Try ownIT</a>
+    <a class="quiet" href="#results">Results</a>
+    <a class="quiet" href="#approach">How I teach</a>
+    <a class="quiet" href="#reviews">Reviews</a>
+    <a class="quiet" href="#fees">Price</a>
     <a class="button primary small" href="#enquire">Enquire</a>
   </div>
 </nav>
 
 <header class="hero">
   <div>
-  <h1>Stuck on GCSE or A-level Maths? I find what&rsquo;s missing and we fix it.</h1>
-  <p class="lede">I&rsquo;m Eric Ezenwa, an online Maths and English tutor. Maths to A-level
+  <h1>Stuck on GCSE or <span class="nb">A-level</span> Maths? I find what&rsquo;s missing and we fix it.</h1>
+  <p class="lede">I&rsquo;m Eric Ezenwa, an online Maths and English tutor. Maths to <span class="nb">A-level</span>
     and Further Maths, English to GCSE. &pound;35 an hour.</p>
   <div class="buttons">
     <a class="button primary" href="#enquire" data-track="cta_free_call">Book a free 15-minute call</a>
     <a class="button secondary" href="https://wa.me/447552977038" target="_blank" rel="noopener" data-track="whatsapp">Message me on WhatsApp</a>
   </div>
+  </div>
+  <img class="photo" src="/eric.jpg" width="640" height="640"
+       alt="Eric Ezenwa pointing at a board while teaching">
   <div class="starts">
     <h2>How it starts</h2>
     <ol class="steps">
@@ -327,9 +405,6 @@
       <li>If we&rsquo;re a good fit, we book the first lesson.</li>
     </ol>
   </div>
-  </div>
-  <img class="photo" src="/eric.jpg" width="640" height="640"
-       alt="Eric Ezenwa pointing at a board while teaching">
 </header>
 
 <div class="facts">
@@ -341,6 +416,7 @@
 
 <section id="results">
   <h2>Results</h2>
+  <div class="body">
   <ul class="results">
     <li class="result" id="result-a-level">
       <div>
@@ -371,89 +447,69 @@
     </li>
   </ul>
   <p class="muted">Every student is different, so I can&rsquo;t promise a grade.</p>
+  </div>
+</section>
+
+<section id="approach">
+  <h2>How I teach Maths</h2>
+  <div class="body">
+  <p class="intro">Most students who are stuck on a question
+    aren&rsquo;t bad at Maths. Something underneath it is missing: a skill the
+    question quietly relies on. Fixing that is what makes the next question
+    possible too.</p>
+  <ol class="steps method">
+    <li><span><strong>Find the gap.</strong> We start from the question you&rsquo;re stuck on
+      and check the skills underneath it, one at a time, until we find the one
+      that gives way.</span></li>
+    <li><span><strong>Close it.</strong> We work on that skill until it holds.</span></li>
+    <li><span><strong>Climb back up.</strong> Step by step, back to the question you
+      started with, until you can do it yourself.</span></li>
+  </ol>
+  </div>
 </section>
 
 <section>
   <h2>What I teach</h2>
-  <div class="two">
-    <div class="card">
+  <div class="body">
+  <ul class="rows">
+    <li>
       <h3>Maths</h3>
-      <ul>
-        <li>GCSE, Foundation and Higher</li>
-        <li>A-level</li>
-        <li>Further Maths</li>
-        <li>Exam boards: AQA, OCR and Edexcel</li>
-      </ul>
-    </div>
-    <div class="card">
+      <p>GCSE, Foundation and Higher. A-level. Further Maths.
+        Exam boards: AQA, OCR and Edexcel.</p>
+    </li>
+    <li>
       <h3>English</h3>
-      <ul>
-        <li>Key Stage 3 to GCSE</li>
-        <li>AQA</li>
-      </ul>
-    </div>
+      <p>Key Stage 3 to GCSE. AQA.</p>
+    </li>
+  </ul>
+  <p class="note">All lessons are online.</p>
   </div>
-  <p class="muted" style="margin-top:1rem">All lessons are online.</p>
 </section>
 
-<section>
+<section id="fees">
   <h2>Price and times</h2>
-  <div class="two">
-    <div class="card">
+  <div class="body">
+  <ul class="rows">
+    <li>
       <h3>&pound;35 per hour</h3>
-      <p class="muted" style="margin:0">All subjects, all levels. Lessons are online.</p>
-    </div>
-    <div class="card">
+      <p>All subjects, all levels. Lessons are online.</p>
+    </li>
+    <li>
       <h3>Monday to Saturday</h3>
-      <p class="muted" style="margin:0">9am to 8pm UK time. Not available on Sundays.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>How I teach Maths</h2>
-  <p class="muted" style="max-width:42rem">Most students who are stuck on a question
-    aren&rsquo;t bad at Maths. Something underneath it is missing: a skill the
-    question quietly relies on. Fixing that is what makes the next question
-    possible too.</p>
-  <ol class="steps">
-    <li><strong>Find the gap.</strong> We start from the question you&rsquo;re stuck on
-      and check the skills underneath it, one at a time, until we find the one
-      that gives way.</li>
-    <li><strong>Close it.</strong> We work on that skill until it holds.</li>
-    <li><strong>Climb back up.</strong> Step by step, back to the question you
-      started with, until you can do it yourself.</li>
-  </ol>
-</section>
-
-<section id="ownit">
-  <h2>Try ownIT <span class="beta">beta</span></h2>
-  <p class="muted" style="max-width:42rem">To find the gap, I built <a href="/start" data-track="cta_start">ownIT</a>,
-    a Maths diagnostic that does this check one question at a time. It&rsquo;s in
-    beta, and you can try it free before booking anything.</p>
-  <a class="button secondary small" href="/start" data-track="cta_start">Try ownIT</a>
-</section>
-
-<section>
-  <h2>Qualifications</h2>
-  <div class="two">
-    <div class="card">
-      <h3>MSc Data Science and Computational Intelligence</h3>
-      <p class="muted" style="margin:0">Merit, Coventry University</p>
-    </div>
-    <div class="card">
-      <h3>BSc (Hons) Computer Science</h3>
-      <p class="muted" style="margin:0">2:1, Coventry University</p>
-    </div>
+      <p>9am to 8pm UK time. Not available on Sundays.</p>
+    </li>
+  </ul>
   </div>
 </section>
 
 <section id="reviews">
   <h2>Reviews</h2>
-  <p class="muted" style="max-width:42rem">Reviews I&rsquo;ve received, quoted word for word.</p>
+  <div class="body">
+  <p class="muted">Reviews I&rsquo;ve received, quoted word for word.</p>
   <div class="reviews">
-    <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote>It's been almost 2 months since Eric started tutoring my son (Year 8) and I am genuinely pleased with the progress made so far. Eric found a way to connect with him instantly and has used this method successfully to deliver lessons. The school report confirms improvement in English and other subjects due to better comprehension. Thanks Eric</blockquote></figure>
+    <figure class="review" id="review-lead"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>It's been almost 2 months since Eric started tutoring my son (Year 8) and I am genuinely pleased with the progress made so far. Eric found a way to connect with him instantly and has used this method successfully to deliver lessons. The school report confirms improvement in English and other subjects due to better comprehension. Thanks Eric</blockquote>
+      <figcaption>A parent of a Year 8 student</figcaption></figure>
     <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <blockquote>I had a really good first lesson with my tutor. He was patient, friendly and explained everything clearly in a way that was easy for me to understand. I felt comfortable asking questions whenever I was unsure, and the session was really helpful. I'm looking forward to having more lessons with him!</blockquote></figure>
     <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
@@ -469,12 +525,29 @@
     <figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <blockquote>My son seems to like Eric. They got on well. Unfortunately we have not continued with the lessons due to some logistics problem.</blockquote></figure>
   </div>
+  </div>
+</section>
+
+<section>
+  <h2>Qualifications</h2>
+  <div class="body">
+  <ul class="rows">
+    <li>
+      <h3>MSc Data Science and Computational Intelligence</h3>
+      <p>Merit, Coventry University</p>
+    </li>
+    <li>
+      <h3>BSc (Hons) Computer Science</h3>
+      <p>2:1, Coventry University</p>
+    </li>
+  </ul>
+  </div>
 </section>
 
 <section id="paying">
   <h2>You&rsquo;ll know what you&rsquo;re paying for</h2>
-  <div style="max-width:42rem">
-    <p>When your child has a tutor, it can be hard to know what&rsquo;s really happening
+  <div class="body">
+    <p class="intro">When your child has a tutor, it can be hard to know what&rsquo;s really happening
       in the lessons. I want you to see it.</p>
     <p class="muted">After each lesson, I message you about what we worked on.</p>
     <p class="muted">For Maths, your child brings a question they&rsquo;re stuck on and answers
@@ -485,22 +558,35 @@
   </div>
 </section>
 
+<section id="ownit">
+  <h2>Try ownIT <span class="beta">beta</span></h2>
+  <div class="body panel">
+  <p class="muted">To find the gap, I built <a href="/start" data-track="cta_start">ownIT</a>,
+    a Maths diagnostic that does this check one question at a time. It&rsquo;s in
+    beta, and you can try it free before booking anything.</p>
+  <a class="button secondary small" href="/start" data-track="cta_start">Try ownIT</a>
+  </div>
+</section>
+
 <section id="questions">
   <h2>Common questions</h2>
-  <div class="two">
-    <div class="card"><h3>How do lessons work?</h3><p class="muted" style="margin:0">One-to-one on Microsoft Teams, with a whiteboard.</p></div>
-    <div class="card"><h3>How will I know how my child is doing?</h3><p class="muted" style="margin:0">I message you after each lesson.</p></div>
-    <div class="card"><h3>What if we need to cancel?</h3><p class="muted" style="margin:0">Tell me at least an hour before the lesson.</p></div>
-    <div class="card"><h3>How quickly do you reply?</h3><p class="muted" style="margin:0">Within 24 hours.</p></div>
-    <div class="card"><h3>Does ownIT replace the tutor?</h3><p class="muted" style="margin:0">No. ownIT helps find the gap. I do the teaching.</p></div>
+  <div class="body">
+  <dl class="qa">
+    <div><dt>How do lessons work?</dt><dd>One-to-one on Microsoft Teams, with a whiteboard.</dd></div>
+    <div><dt>How will I know how my child is doing?</dt><dd>I message you after each lesson.</dd></div>
+    <div><dt>What if we need to cancel?</dt><dd>Tell me at least an hour before the lesson.</dd></div>
+    <div><dt>How quickly do you reply?</dt><dd>Within 24 hours.</dd></div>
+    <div><dt>Does ownIT replace the tutor?</dt><dd>No. ownIT helps find the gap. I do the teaching.</dd></div>
+  </dl>
   </div>
 </section>
 
 <section id="enquire">
   <h2>Send an enquiry</h2>
+  <div class="body">
   <p class="muted" style="max-width:36rem">Tell me who the lessons are for and what
     you&rsquo;d like help with, and when suits you.</p>
-  <div class="buttons" style="margin-bottom:1.4rem">
+  <div class="buttons" style="margin-bottom:1.8rem">
     <a class="button secondary small" href="https://wa.me/447552977038" target="_blank" rel="noopener" data-track="whatsapp">Message me on WhatsApp</a>
     <a class="button secondary small" href="mailto:drericezenwa@gmail.com" data-track="tutor_email">drericezenwa@gmail.com</a>
   </div>
@@ -524,10 +610,12 @@
     <div class="said" id="said" role="status"></div>
     <p class="small-print">I&rsquo;ll only use your details to reply to this enquiry.</p>
   </form>
+  </div>
 </section>
 
 <footer>
-  <p>Eric Ezenwa, Maths and English tutor. <a href="/">ownIT</a> is in beta.</p>
+  <p>Eric Ezenwa, Maths and English tutor.</p>
+  <p><a href="/">ownIT</a> is in beta.</p>
 </footer>
 
 </div>

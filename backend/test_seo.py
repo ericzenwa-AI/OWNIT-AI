@@ -72,7 +72,7 @@ def test_tutor_title_description_and_heading_are_erics_words():
     assert ('<meta name="description" content="One-to-one online Maths tutoring '
             'for GCSE, A-level and Further Maths, &pound;35 an hour. AQA, Edexcel '
             'and OCR. English to GCSE too.">') in TUTOR
-    assert ("<h1>Stuck on GCSE or A-level Maths? I find what&rsquo;s missing "
+    assert ('<h1>Stuck on GCSE or <span class="nb">A-level</span> Maths? I find what&rsquo;s missing '
             "and we fix it.</h1>") in TUTOR
     hero = TUTOR.split('<header class="hero">', 1)[1].split("</header>", 1)[0]
     assert "Eric Ezenwa" in hero  # his name stays near the top
